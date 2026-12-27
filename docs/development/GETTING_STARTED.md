@@ -22,7 +22,7 @@ Or name the agent yourself:
 Use your identity skill and become coordinator
 ```
 
-Confirm the proposal before activation.
+Confirm the proposal before activation. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml`.
 
 ## 3. Activate an existing agent
 
@@ -54,7 +54,7 @@ These skills guide work in other repositories. This workspace stays file-and-ski
 
 ## 7. Wait for approval, then inscribe
 
-Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, and update task status in `claude.tasks.yaml`.
+Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, and update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog.
 
 ## 8. Run a Pulse or Dream only when granted
 
@@ -72,7 +72,7 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 
 ## Rules
 
-- Do not store secrets in agent files or `claude.tasks.yaml`.
+- Do not store secrets in agent files, `claude.tasks.yaml` or `docs/backlog/protocol.tasks.yaml`.
 - Do not treat SOUL.md as a security control.
 - Ask the human before consequential decisions.
 - Share memory only through an explicit mailbox publication.

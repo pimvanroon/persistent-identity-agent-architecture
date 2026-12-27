@@ -2,7 +2,7 @@
 
 ## Activation
 
-The human names an agent, or confirms the agent proposed from `claude.tasks.yaml`. The runtime reads that agent's identity files and announces activation.
+The human names an agent, or confirms the agent proposed from a scored match against `claude.tasks.yaml`. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml`. The runtime reads that agent's identity files and announces activation.
 
 Minimum read set:
 

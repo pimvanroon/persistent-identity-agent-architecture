@@ -1,6 +1,6 @@
 ---
 name: ci-pipelines
-description: Updates CI for .NET, React and PHP repositories so restore, build, test and lint run on every change. Use when adding or fixing GitHub Actions, Azure Pipelines or similar build pipelines.
+description: Updates CI for .NET, React, Angular and PHP repositories so restore, build, test and lint run on every change. Use when adding or fixing GitHub Actions, Azure Pipelines or similar build pipelines.
 disable-model-invocation: true
 ---
 

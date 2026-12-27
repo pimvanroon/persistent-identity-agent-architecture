@@ -10,6 +10,7 @@ Propose an agent. Do not activate until the human confirms, unless the human alr
 ## Inputs
 
 - `claude.tasks.yaml`
+- `docs/backlog/protocol.tasks.yaml` when the human asks for protocol backlog work
 - `agents/*/RESPONSIBILITIES.md`
 - `agents/*/SOUL.md` for the proposed agent
 - `docs/specifications/AGENT_DETECTION.md`
@@ -33,7 +34,7 @@ Show the score table before proposing an owner.
 
 ## Workflow
 
-1. Read open tasks in dependency order.
+1. Read open tasks in dependency order from `claude.tasks.yaml`, or from `docs/backlog/protocol.tasks.yaml` when the human asks for protocol backlog work.
 2. Read each fleet agent's `RESPONSIBILITIES.md`.
 3. Score each open task and show the table.
 4. Propose the task owner, or `coordinator` when the file spans domains.

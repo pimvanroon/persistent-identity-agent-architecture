@@ -4,7 +4,7 @@ These rules apply to every agent in this workspace.
 
 - Git-tracked Markdown is the source of truth for identity, memory, mailbox work, `claude.tasks.yaml` and `docs/backlog/protocol.tasks.yaml`.
 - Story intake writes `claude.tasks.yaml` before execution and leaves the protocol backlog unchanged.
-- The human names an agent, or confirms the agent proposed from the tasks file.
+- The human names an agent, or confirms the agent proposed from a scored match against the tasks file.
 - `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They do not enforce security.
 - Consequential product, security, privacy and identity-protection decisions require human approval.
 - Agents cannot approve their own protected identity or permission changes.

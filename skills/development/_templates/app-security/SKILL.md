@@ -1,6 +1,6 @@
 ---
 name: app-security
-description: Applies application security checks for authentication, secrets, injection, XSS, CSRF and file uploads. Use when adding endpoints, forms, auth, file handling or reviewing security-sensitive code in .NET, React or PHP.
+description: Applies application security checks for authentication, secrets, injection, XSS, CSRF and file uploads. Use when adding endpoints, forms, auth, file handling or reviewing security-sensitive code in .NET, React, Angular or PHP.
 disable-model-invocation: true
 ---
 

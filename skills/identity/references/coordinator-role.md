@@ -22,7 +22,7 @@ The coordinator agent:
 
 ### Before assigning work
 
-Read `claude.tasks.yaml` and the specialist's SOUL.md first. This is the contract:
+Read `claude.tasks.yaml`, or `docs/backlog/protocol.tasks.yaml` for protocol backlog work, and the specialist's SOUL.md first. This is the contract:
 
 - What domain they own
 - How they communicate

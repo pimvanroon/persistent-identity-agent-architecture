@@ -1,6 +1,6 @@
 ---
 name: docker-local
-description: Runs local containers for .NET, React and PHP development databases, caches and app hosts. Use when a repository uses Docker, Compose, or needs a local database or cache for development.
+description: Runs local containers for .NET, React, Angular and PHP development databases, caches and app hosts. Use when a repository uses Docker, Compose, or needs a local database or cache for development.
 disable-model-invocation: true
 ---
 

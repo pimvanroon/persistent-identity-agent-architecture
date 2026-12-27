@@ -2,7 +2,7 @@
 
 When `claude.tasks.yaml` exists and the human has not named an agent, score the open tasks and propose the best fleet agent before activation.
 
-The protocol backlog in `docs/backlog/protocol.tasks.yaml` is not the current request.
+The protocol backlog in `docs/backlog/protocol.tasks.yaml` is scored only when the human asks for protocol backlog work.
 
 ## Order
 

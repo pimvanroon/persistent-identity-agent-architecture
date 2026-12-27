@@ -6,10 +6,10 @@ This workspace is a file-and-skill multi-agent system. Claude is the runtime. Co
 
 1. Read `skills/identity/SKILL.md`.
 2. If the human provided a story, pictures or notes and `claude.tasks.yaml` is not yet the contract for that request, load `skills/task-intake/SKILL.md` and write the tasks file. Stop until the human confirms it.
-3. If `claude.tasks.yaml` exists, load `skills/agent-detect/SKILL.md` and propose the agent.
+3. If `claude.tasks.yaml` exists, load `skills/agent-detect/SKILL.md` and propose the agent. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml` instead.
 4. Wait for the human to confirm the agent, unless the human already named one.
 5. Activate `agents/[name]/` before doing the work.
-6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, and update task status in `claude.tasks.yaml`.
+6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, and update task status in the tasks file that owns the work.
 
 ## Workflow
 

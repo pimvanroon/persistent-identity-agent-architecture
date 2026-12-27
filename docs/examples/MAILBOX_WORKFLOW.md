@@ -37,6 +37,7 @@ Sample approval record: [human-approval.md](human-approval.md)
 ## Checks
 
 - Story intake produced `claude.tasks.yaml` before execution
+- Intake recorded goals, non-goals, open questions, target repository and suggested agents
 - The human confirmed Coordinator
 - Specialist identity was read before assignment
 - Mailbox files use the envelope fields

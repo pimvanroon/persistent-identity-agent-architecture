@@ -9,7 +9,7 @@ The workspace needs persistent agent identity, memory and collaboration. An earl
 
 ## Decision
 
-Use git-tracked Markdown identity folders, Claude skills, `claude.tasks.yaml` intake and human-confirmed agent detection as the architecture. Do not introduce a database, broker, workflow engine or HTTP control plane for the first release.
+Use git-tracked Markdown identity folders, Claude skills, `claude.tasks.yaml` intake, `docs/backlog/protocol.tasks.yaml` for protocol work, and human-confirmed agent detection as the architecture. Do not introduce a database, broker, workflow engine or HTTP control plane for the first release.
 
 ## Consequences
 

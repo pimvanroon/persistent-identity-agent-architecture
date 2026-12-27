@@ -4,6 +4,8 @@ A file-and-skill multi-agent workspace. Agents keep identity, memory and collabo
 
 Claude is the runtime. Any model that can follow the skill can activate an identity. Application work on .NET, React, Angular or PHP repositories uses the development skills after an identity is active.
 
+This workspace is a git repository. The private remote is [pimvanroon/persistent-identity-agent-architecture](https://github.com/pimvanroon/persistent-identity-agent-architecture).
+
 ## Set up a new repository
 
 See `docs/development/SETUP_NEW_REPOSITORY.md`.
@@ -97,7 +99,7 @@ The active agent:
 
 1. Appends `LOG/YYYY-MM-DD.md`
 2. Updates `MEMORY.md` with anything that must survive the session
-3. Updates task status in `claude.tasks.yaml`
+3. Updates task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog
 
 ### 9. Run Pulse or Dream only when you grant it
 
@@ -113,7 +115,7 @@ Pulse is the outward cycle from `PULSE.md`. Dream consolidates memory into `MEMO
 
 ### 10. Review when you want a conformance check
 
-Use `docs/specifications/CONFORMANCE.md` to check identity folders, mailbox files and approval records.
+Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.md` to check identity folders, mailbox files and approval records.
 
 ## Fleet
 

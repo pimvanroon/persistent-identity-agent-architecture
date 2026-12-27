@@ -2,7 +2,7 @@
 
 ## Current Focus
 - Review the example mailbox workflow for approval and secret hygiene.
-- Check `claude.tasks.yaml` and intake output for secrets.
+- Check `claude.tasks.yaml`, `docs/backlog/protocol.tasks.yaml` and intake output for secrets.
 
 ## Next Pulse Goals
 - Check whether new files introduced secrets or missing approval gates.

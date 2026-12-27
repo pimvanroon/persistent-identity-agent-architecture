@@ -17,6 +17,16 @@ source:
   pictures: []
   notes:
     - The current source of truth is git-tracked Markdown under agents/.
+  target_repository: pimvanroon/persistent-identity-agent-architecture
+
+goals:
+  - Decide whether agent memory may move from Markdown files into a database.
+
+non_goals:
+  - Implementing a database, broker or hosted platform.
+
+open_questions:
+  - The human still needs to approve or reject the architecture recommendation.
 
 tasks:
   - id: T001
@@ -29,5 +39,3 @@ tasks:
       - Architect states whether the proposal preserves Discrete Continuity.
       - Coordinator reports the recommendation to the human.
       - The architecture decision stays pending until the human answers.
-
-open_questions: []

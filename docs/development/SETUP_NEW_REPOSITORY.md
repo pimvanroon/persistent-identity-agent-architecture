@@ -20,7 +20,7 @@ cd my-project
 git init
 ```
 
-For an existing .NET, React or PHP repository, open that repository root. Keep its application files. Add the protocol files beside them.
+For an existing .NET, React, Angular or PHP repository, open that repository root. Keep its application files. Add the protocol files beside them.
 
 ## 2. Copy the protocol files
 
@@ -33,6 +33,7 @@ From this protocol workspace, copy these paths into the target repository root:
 | `.claude/skills/` | Claude Code project skills |
 | `policy/` | Workspace governance |
 | `docs/` | Architecture, specifications, examples and setup docs |
+| `scripts/` | Skill refresh, stack scan and conformance check |
 | `.gitignore` | Keeps secrets and local files out of git |
 | `.gitattributes` | Keeps Markdown and YAML line endings stable |
 

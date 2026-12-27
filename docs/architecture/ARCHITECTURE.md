@@ -33,7 +33,7 @@ The system is a **workspace of persistent identities**:
 ## Modes
 
 - **Intake**: convert story text, pictures and notes into `claude.tasks.yaml`
-- **Detection**: propose the agent for the open tasks, then wait for confirmation
+- **Detection**: score the open tasks, propose the agent, then wait for confirmation
 - **Task**: ordinary work, then inscription
 - **Pulse**: human-granted outward cycle
 - **Dream**: human-granted inward memory consolidation

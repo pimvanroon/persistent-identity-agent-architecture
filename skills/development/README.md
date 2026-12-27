@@ -6,7 +6,7 @@ This workspace stays a file-and-skill protocol. These skills apply when working 
 
 ## How to use
 
-1. Confirm `claude.tasks.yaml` and the active agent first.
+1. Confirm `claude.tasks.yaml`, or `docs/backlog/protocol.tasks.yaml` for protocol backlog work, and the active agent first.
 2. Load `stack-detect` and inspect the target repository.
 3. Follow the repository's existing conventions, SDK pins and test commands.
 4. Load only the skills the current change needs.

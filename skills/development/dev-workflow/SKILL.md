@@ -1,6 +1,6 @@
 ---
 name: dev-workflow
-description: Inspects an existing repository, follows its conventions, runs the project's build and tests, and keeps secrets out of source. Use when implementing, fixing or reviewing application code in a .NET, React or PHP repository.
+description: Inspects an existing repository, follows its conventions, runs the project's build and tests, and keeps secrets out of source. Use when implementing, fixing or reviewing application code in a .NET, React, Angular or PHP repository.
 ---
 
 # Development workflow

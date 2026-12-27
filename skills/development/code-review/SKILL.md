@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews application changes for correctness, security, tests and stack conventions. Use when reviewing pull requests, diffs or completed implementation work in .NET, React or PHP repositories.
+description: Reviews application changes for correctness, security, tests and stack conventions. Use when reviewing pull requests, diffs or completed implementation work in .NET, React, Angular or PHP repositories.
 disable-model-invocation: true
 ---
 

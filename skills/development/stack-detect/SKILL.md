@@ -41,7 +41,7 @@ Also load:
 2. Record the runtime pins: `global.json`, `TargetFramework`, Node engine, PHP constraint.
 3. Find the real commands: `dotnet test`, `npm test`, `composer test`, CI workflow files.
 4. Follow the repository. Add a new library only when the repo has no equivalent.
-5. If this workspace is the target, keep it file-and-skill. Do not scaffold a .NET, React or PHP app here unless the human changes the architecture.
+5. If this workspace is the target, keep it file-and-skill. Do not scaffold a .NET, React, Angular or PHP app here unless the human changes the architecture.
 
 ## Verification
 

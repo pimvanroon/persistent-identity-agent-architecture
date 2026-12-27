@@ -2,7 +2,7 @@
 
 - Identity is portable across model, runtime and session.
 - Continuity lives in agent files and git history.
-- Story intake produces `claude.tasks.yaml` before execution.
+- Story intake produces `claude.tasks.yaml` before execution and leaves `docs/backlog/protocol.tasks.yaml` unchanged.
 - Agent detection scores open tasks and recommends; the human confirms.
 - Coordinators delegate; specialists execute.
 - Memory compresses; logs keep the narrative.

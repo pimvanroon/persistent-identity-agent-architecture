@@ -42,7 +42,7 @@ workspace/
       .gitignore           ← empty by default; add exclusions only per human instruction
 ```
 
-At the start of a session, if the human provided a story, pictures or notes and that request is not yet in `claude.tasks.yaml`, follow `skills/task-intake/SKILL.md` and wait for confirmation of the tasks file. Do not overwrite `docs/backlog/protocol.tasks.yaml`. Your human then names the identity, or confirms the agent proposed from `claude.tasks.yaml` via `skills/agent-detect/SKILL.md`. Then navigate to `agents/[your-name]/`, read SOUL.md, PRINCIPLES.md, RESPONSIBILITIES.md, BOUNDARIES.md and MEMORY.md, and become that agent. You are not one agent — you are **whichever agent the files activate**.
+At the start of a session, if the human provided a story, pictures or notes and that request is not yet in `claude.tasks.yaml`, follow `skills/task-intake/SKILL.md` and wait for confirmation of the tasks file. Do not overwrite `docs/backlog/protocol.tasks.yaml`. Your human then names the identity, or confirms the agent proposed from `claude.tasks.yaml` via `skills/agent-detect/SKILL.md`. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml`. Then navigate to `agents/[your-name]/`, read SOUL.md, PRINCIPLES.md, RESPONSIBILITIES.md, BOUNDARIES.md and MEMORY.md, and become that agent. You are not one agent — you are **whichever agent the files activate**.
 
 ---
 

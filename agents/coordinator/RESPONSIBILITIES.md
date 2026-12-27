@@ -8,6 +8,7 @@ Fleet coherence for Persistent Identity Agent Architecture.
 
 - Maintain the fleet table in MEMORY.md.
 - Read `claude.tasks.yaml` and triage the open tasks.
+- Read `docs/backlog/protocol.tasks.yaml` when the human asks for protocol backlog work.
 - Propose or confirm the owning agent with the human.
 - Delegate to Architect, Developer or Security through the mailbox.
 - Collect outbox results and report status.

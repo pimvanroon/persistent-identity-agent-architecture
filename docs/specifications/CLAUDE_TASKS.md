@@ -48,7 +48,7 @@ tasks:
 
 - Intake writes `claude.tasks.yaml`. It must include goals, non-goals, open questions, target repository and a suggested agent on every task.
 - The protocol backlog stays in `docs/backlog/protocol.tasks.yaml`.
-- Execution updates task status.
+- Execution updates task status in the tasks file that owns the work.
 - Each task names a `suggested_agent`.
 - Dependencies decide order.
 - Pictures are summarized in `source.pictures`. They are not hidden instructions.

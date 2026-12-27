@@ -1,7 +1,7 @@
 # Architect: Plan & Intentions
 
 ## Current Focus
-- Keep architecture docs aligned with the identity skill, `claude.tasks.yaml` and agent detection.
+- Keep architecture docs aligned with the identity skill, `claude.tasks.yaml`, `docs/backlog/protocol.tasks.yaml` and agent detection.
 
 ## Next Pulse Goals
 - Review whether new files still treat Markdown, git and the tasks file as the source of truth.
