@@ -6,29 +6,28 @@ apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 
 metadata:
-  id: stakeholder-case-for-this-architecture
-  name: Stakeholder case for this architecture
+  id: remove-github-repository-remarks
+  name: Remove GitHub repository remarks
   version: 1.0.0
   status: done
   language: en
 
 source:
   story: >
-    Generate a markdown file to convince developers, lead developers, product
-    owners and other stakeholders why we should use this, including the pros
-    and cons.
+    Remove this project's GitHub owner and repository remarks from the project files.
   pictures: []
   notes:
-    - The stakeholder file is docs/WHY_USE_THIS.md.
+    - GitHub owner remarks were removed from README, tasks files and examples.
+    - The identity-agent-skill attribution remains.
     - Completed tasks were removed from this file.
-  target_repository: pimvanroon/persistent-identity-agent-architecture
+  target_repository: persistent-identity-agent-architecture
 
 goals:
-  - Produce a stakeholder markdown file that explains why this architecture is worth using.
-  - Cover benefits, costs, risks and limits for each audience.
+  - Remove this project's GitHub owner and repository remarks from the project files.
 
 non_goals:
-  - Changing the file-and-skill architecture.
+  - Deleting the git remote or the GitHub repository.
+  - Removing the identity-agent-skill attribution.
   - Committing or pushing unless the human asks.
 
 open_questions: []

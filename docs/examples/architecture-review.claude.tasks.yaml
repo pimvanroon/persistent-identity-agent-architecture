@@ -17,7 +17,7 @@ source:
   pictures: []
   notes:
     - The current source of truth is git-tracked Markdown under agents/.
-  target_repository: pimvanroon/persistent-identity-agent-architecture
+  target_repository: persistent-identity-agent-architecture
 
 goals:
   - Decide whether agent memory may move from Markdown files into a database.

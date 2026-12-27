@@ -4,7 +4,7 @@ A file-and-skill multi-agent workspace. Agents keep identity, memory and collabo
 
 Claude is the runtime. Any model that can follow the skill can activate an identity. Application work on .NET, React, Angular or PHP repositories uses the development skills after an identity is active.
 
-This workspace is a git repository. The private remote is [pimvanroon/persistent-identity-agent-architecture](https://github.com/pimvanroon/persistent-identity-agent-architecture).
+This workspace is a git repository.
 
 The protocol is `protocol_ready`. That mark was set after a live activation, mailbox workflow and human approval review on 2026-12-27. Agent memory stays in Markdown identity files. Storing it in a database was rejected.
 

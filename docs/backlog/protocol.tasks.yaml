@@ -24,7 +24,7 @@ source:
     - This file is the protocol backlog. The current request lives in claude.tasks.yaml.
     - Completed tasks are removed from this file.
     - Work stacks are .NET, React and PHP. This PC also uses Angular.
-  target_repository: pimvanroon/persistent-identity-agent-architecture
+  target_repository: persistent-identity-agent-architecture
 
 goals:
   - Keep the file-and-skill protocol current.

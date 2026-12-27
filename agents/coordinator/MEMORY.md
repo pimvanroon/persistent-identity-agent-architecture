@@ -25,5 +25,8 @@ Load from `MEMORY/` when needed.
 ### On stakeholder case
 The stakeholder argument, including pros and cons, lives in `docs/WHY_USE_THIS.md`. → `LOG/2026-12-27.md`, "stakeholder-case-for-this-architecture"
 
+### On repository remarks
+Project files do not name a GitHub owner or remote. → `LOG/2026-12-27.md`, "remove-github-repository-remarks"
+
 ## Open Questions
 - Which additional specialists, if any, should be born after the core four are stable?
