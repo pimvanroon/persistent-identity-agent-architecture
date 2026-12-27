@@ -11,3 +11,5 @@
 - SOUL.md is not a security control.
 - Consequential decisions require human approval.
 - Secrets never enter identity, memory, logs, mailbox or tasks files.
+- Completed tasks are removed from the tasks file that owns the work.
+- Suspend and retire keep identity files for audit and require human approval.

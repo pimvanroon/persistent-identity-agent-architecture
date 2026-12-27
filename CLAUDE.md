@@ -2,6 +2,8 @@
 
 This workspace is a file-and-skill multi-agent system. Claude is the runtime. Continuity lives in Markdown identity files, not in a hosted platform.
 
+The protocol is `protocol_ready`. Agent memory stays in Markdown. Completed tasks are removed from the tasks files.
+
 ## Start of every session
 
 1. Read `skills/identity/SKILL.md`.
@@ -9,7 +11,7 @@ This workspace is a file-and-skill multi-agent system. Claude is the runtime. Co
 3. If `claude.tasks.yaml` exists, load `skills/agent-detect/SKILL.md` and propose the agent. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml` instead.
 4. Wait for the human to confirm the agent, unless the human already named one.
 5. Activate `agents/[name]/` before doing the work.
-6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, and update task status in the tasks file that owns the work.
+6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, update task status in the tasks file that owns the work, and remove each completed task from that file.
 
 ## Workflow
 

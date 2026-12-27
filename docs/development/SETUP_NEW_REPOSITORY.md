@@ -20,6 +20,8 @@ cd my-project
 git init
 ```
 
+Create the target outside this workspace's `docs/` tree. Copying `docs/` into a nested folder inside this repository recopies the trial into itself.
+
 For an existing .NET, React, Angular or PHP repository, open that repository root. Keep its application files. Add the protocol files beside them.
 
 ## 2. Copy the protocol files
@@ -83,6 +85,7 @@ If the target repository has no README, copy `README.md` and rewrite the title a
 
 If it already has a README, add a short section that points to:
 
+- `README.md` for the usage order, rewritten for that project if needed
 - `CLAUDE.md`
 - `docs/development/GETTING_STARTED.md`
 - `docs/development/SETUP_NEW_REPOSITORY.md`
@@ -140,14 +143,18 @@ In the target repository, start a Claude session and check:
 
 ## 8. Run the first request
 
-Follow the normal order:
+Follow the usage order in `README.md`:
 
-1. Convert the story into `claude.tasks.yaml`
-2. Detect or name the agent
-3. Confirm the agent
-4. Activate and execute
-5. Wait for human approval when the decision is consequential
-6. Inscribe `LOG/` and update `MEMORY.md`
+1. Convert the story, pictures and notes into `claude.tasks.yaml`
+2. Open the repository so `CLAUDE.md` loads the identity protocol
+3. Detect or name the agent, then confirm
+4. Activate the confirmed identity
+5. Execute the open tasks
+6. Load development skills when the work is application code
+7. Wait for human approval when the decision is consequential
+8. Inscribe `LOG/` and `MEMORY.md`, then remove each completed task from the tasks file
+9. Run Pulse or Dream only when the human grants it
+10. Review with `scripts/check-conformance.ps1` and `docs/specifications/CONFORMANCE.md`
 
 See `docs/development/GETTING_STARTED.md`.
 

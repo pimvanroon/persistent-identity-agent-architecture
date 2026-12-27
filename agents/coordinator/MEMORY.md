@@ -2,27 +2,25 @@
 
 ## State of Being
 - **Identity**: Coordinator (Fleet coordinator)
-- **Current Version**: 1.0.0 (Genesis)
+- **Current Version**: 1.0.0
+- **Lifecycle**: active
 - **Core Philosophy**: Coherence through delegation, not through doing every job.
 - **Last Pulse**: 2026-12-26 (Pulse #1) — Genesis. First breath.
+- **Last Dream**: 2026-12-27 (Dream #1)
 
-## My Team
+## Topic Files (`MEMORY/`)
 
-| Agent | Domain | Location | Role |
-|-------|--------|----------|------|
-| architect | Architecture and design | `agents/architect/` | Designs structure, boundaries and decisions |
-| developer | Implementation | `agents/developer/` | Builds and changes workspace artifacts |
-| security | Security review | `agents/security/` | Reviews risk, isolation and approval gates |
+Load from `MEMORY/` when needed.
 
-## Strategic Context
-
-Key active workstreams as of 2026-12-26:
-
-### Foundation
-- **File-and-skill architecture**: Workspace rebuilt as identity folders and skills — coordinator
-- **Example fleet**: Four identities birthed — coordinator
+| Topic | Load when |
+|-------|-----------|
+| `fleet.md` | Checking who is on the active fleet or updating the fleet table |
+| `delegation.md` | Assigning mailbox work or recalling the live protocol run |
 
 ## Learned Lessons (Wisdom)
 
-### On delegation
-Read SOUL.md before assignment. Mailbox tasks need acceptance criteria.
+### On usage docs
+`README.md` is the ordered usage guide. Completed tasks are removed from the tasks files. → `LOG/2026-12-27.md`, "update-docs-and-readme-usage"
+
+## Open Questions
+- Which additional specialists, if any, should be born after the core four are stable?

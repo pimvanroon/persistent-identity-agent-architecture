@@ -15,7 +15,10 @@ metadata:
   status: planned
 source:
   story: What the human asked for
-  pictures: []
+  pictures:
+    - file: screenshot.png
+      description: What the picture shows
+      open_questions: []
   notes: []
   target_repository: owner/repository
 goals:
@@ -51,9 +54,11 @@ tasks:
 - Execution updates task status in the tasks file that owns the work.
 - Each task names a `suggested_agent`.
 - Dependencies decide order.
-- Pictures are summarized in `source.pictures`. They are not hidden instructions.
+- Pictures are summarized in `source.pictures`. Each picture stores `file`, `description` and `open_questions`. They are not hidden instructions.
 - Secrets never belong in the tasks file.
 - A task is `done` only when its acceptance criteria pass.
+- After a task is done, remove it from the tasks file that owns the work.
+- `claude.tasks.yaml` holds the current request. `docs/backlog/protocol.tasks.yaml` holds protocol backlog work.
 
 ## Template
 

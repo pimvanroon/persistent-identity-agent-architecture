@@ -6,9 +6,11 @@ Claude is the runtime. Any model that can follow the skill can activate an ident
 
 This workspace is a git repository. The private remote is [pimvanroon/persistent-identity-agent-architecture](https://github.com/pimvanroon/persistent-identity-agent-architecture).
 
+The protocol is `protocol_ready`. That mark was set after a live activation, mailbox workflow and human approval review on 2026-12-27. Agent memory stays in Markdown identity files. Storing it in a database was rejected.
+
 ## Set up a new repository
 
-See `docs/development/SETUP_NEW_REPOSITORY.md`.
+See `docs/development/SETUP_NEW_REPOSITORY.md`. A trial install is recorded in `docs/examples/SECOND_REPOSITORY_TRIAL.md`. Create the target outside this workspace's `docs/` tree.
 
 ## How to use this workspace
 
@@ -22,13 +24,21 @@ In Claude, convert the request into `claude.tasks.yaml`:
 - pictures, screenshots or mockups
 - notes, constraints and acceptance criteria
 
-Use `skills/task-intake/SKILL.md` and `docs/examples/claude.tasks.template.yaml`. Intake writes the tasks file. It does not execute the work.
+Use `skills/task-intake/SKILL.md` and `docs/examples/claude.tasks.template.yaml`. Intake writes the tasks file. It does not execute the work. Stop until you confirm the file.
 
-This workspace's protocol backlog is `docs/backlog/protocol.tasks.yaml`.
+Each picture in the tasks file stores:
+
+- `file`: the provided name or a short label
+- `description`: what the picture shows
+- `open_questions`: unresolved details from that picture
+
+`claude.tasks.yaml` is the current request. This workspace's protocol backlog is `docs/backlog/protocol.tasks.yaml`. Intake must not overwrite the backlog. Score the backlog only when you ask for protocol backlog work.
 
 ### 2. Open this workspace in Claude
 
 Start a Claude session in this repository. `CLAUDE.md` loads the identity protocol: `skills/identity/SKILL.md`.
+
+Canonical skills live in `skills/`. Claude Code loads the copies in `.claude/skills/`. After a skill change, refresh those copies with `scripts/sync-claude-skills.ps1`.
 
 ### 3. Detect or name the agent
 
@@ -61,6 +71,8 @@ The agent reads, in this order:
 
 Then it announces activation and starts the confirmed tasks.
 
+A suspended identity is not activated until you restore it. A retired identity stays on disk for audit and is not restored. Both actions need your approval. See `skills/identity/references/identity-lifecycle.md`.
+
 ### 5. Execute the work
 
 Work the open tasks in dependency order.
@@ -85,13 +97,13 @@ After activation, if the work is in a .NET, React, Angular or PHP repository:
 3. Load only the matching skills from `skills/development/README.md`
 4. Follow that repository's conventions, then build and test
 
-These skills guide work in other repositories. This workspace stays file-and-skill.
+These skills guide work in other repositories. This workspace stays file-and-skill. Run `scripts/sync-stack-skills.ps1` to detect stacks on this PC and add missing skill files.
 
 ### 7. Stop for human approval when the decision is consequential
 
 Product, security, privacy, identity-protection and architecture decisions wait for you. A specialist recommendation is not a decision. Leave the approval record `pending` until you approve or reject it.
 
-See `docs/specifications/APPROVAL_PROTOCOL.md`.
+See `docs/specifications/APPROVAL_PROTOCOL.md`. The sample architecture decision in `docs/examples/human-approval.md` was approved on 2026-12-27: keep Markdown identity files as the source of truth.
 
 ### 8. Inscribe at the end of the task
 
@@ -100,6 +112,7 @@ The active agent:
 1. Appends `LOG/YYYY-MM-DD.md`
 2. Updates `MEMORY.md` with anything that must survive the session
 3. Updates task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog
+4. Removes each completed task from the tasks file that owns the work
 
 ### 9. Run Pulse or Dream only when you grant it
 
@@ -111,7 +124,7 @@ You may now execute a Pulse.
 Execute a Dream.
 ```
 
-Pulse is the outward cycle from `PULSE.md`. Dream consolidates memory into `MEMORY/` topic files.
+Pulse is the outward cycle from `PULSE.md`. Dream consolidates memory into `MEMORY/` topic files and indexes them from `MEMORY.md`.
 
 ### 10. Review when you want a conformance check
 
@@ -134,17 +147,20 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Treat `SOUL.md` and prompts as intent, not as security controls.
 - Share another agent's private memory only through an explicit, scoped publication.
 - Coordinators delegate through inbox and outbox. Specialists stay in their own domain.
+- Remove a task from the tasks file once it is done.
 
 ## Protocol
 
 - Claude guidance: `CLAUDE.md`
 - Identity skill: `skills/identity/SKILL.md`
+- Identity lifecycle: `skills/identity/references/identity-lifecycle.md`
 - Task intake: `skills/task-intake/SKILL.md`
 - Agent detection: `skills/agent-detect/SKILL.md`
 - Current request: `claude.tasks.yaml`
 - Protocol backlog: `docs/backlog/protocol.tasks.yaml`
 - Development skills: `skills/development/README.md`
 - Architecture: `docs/architecture/ARCHITECTURE.md`
+- Identity specification: `docs/specifications/IDENTITY_SPECIFICATION.md`
 - Tasks format: `docs/specifications/CLAUDE_TASKS.md`
 - Agent detection: `docs/specifications/AGENT_DETECTION.md`
 - Memory: `docs/specifications/MEMORY_PROTOCOL.md`
@@ -157,3 +173,4 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Example workflow: `docs/examples/MAILBOX_WORKFLOW.md`
 - Short command list: `docs/development/GETTING_STARTED.md`
 - New repository setup: `docs/development/SETUP_NEW_REPOSITORY.md`
+- Second repository trial: `docs/examples/SECOND_REPOSITORY_TRIAL.md`

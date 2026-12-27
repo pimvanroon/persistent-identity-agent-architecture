@@ -17,4 +17,4 @@ Reject the proposal. Storing agent memory in a database would move the source of
 
 ## Open questions
 
-- The human must confirm the rejection, because it is an architecture decision.
+- The human must confirm the rejection, because it is an architecture decision. On 2026-12-27 the human approved that rejection.

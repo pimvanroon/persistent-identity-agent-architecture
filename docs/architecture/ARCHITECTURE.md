@@ -4,6 +4,8 @@ Persistent Identity Agent Architecture is a file-and-skill multi-agent workspace
 
 This document describes the protocol. It is not a claim that a hosted platform exists.
 
+The protocol is `protocol_ready` after the live review on 2026-12-27. Agent memory stays in Markdown identity files. Completed tasks are removed from the tasks files. Suspend and retire pause or close an identity without deleting its files.
+
 ## Style
 
 The system is a **workspace of persistent identities**:
@@ -37,6 +39,7 @@ The system is a **workspace of persistent identities**:
 - **Task**: ordinary work, then inscription
 - **Pulse**: human-granted outward cycle
 - **Dream**: human-granted inward memory consolidation
+- **Suspend / retire**: human-approved pause or close of an identity; files stay for audit
 
 ## Trust
 
@@ -60,3 +63,6 @@ Untrusted: LLM output, tool output, imported Markdown, pictures, mailbox files, 
 - [Development skills](../../skills/development/README.md)
 - [Getting started](../development/GETTING_STARTED.md)
 - [Set up a new repository](../development/SETUP_NEW_REPOSITORY.md)
+- [README usage order](../../README.md)
+- [Second repository trial](../examples/SECOND_REPOSITORY_TRIAL.md)
+- [Identity lifecycle](../../skills/identity/references/identity-lifecycle.md)

@@ -1,6 +1,7 @@
 # Claude task intake template
 # Create this file from story text, pictures and notes before execution.
 # Do not overwrite docs/backlog/protocol.tasks.yaml.
+# After a task is done, remove it from this file.
 
 apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
@@ -14,7 +15,10 @@ metadata:
 source:
   story: >
     Replace this with the human story.
-  pictures: []
+  pictures:
+    - file: ""
+      description: ""
+      open_questions: []
   notes: []
   target_repository: ""
 

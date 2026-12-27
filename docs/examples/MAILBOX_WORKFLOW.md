@@ -30,7 +30,7 @@ Sample report: [coordinator-status-report.md](coordinator-status-report.md)
 
 ## 5. Human approval
 
-The change is consequential because it would alter architecture. Coordinator does not treat the recommendation as decided until the human approves.
+The change is consequential because it would alter architecture. Coordinator does not treat the recommendation as decided until the human approves. On 2026-12-27 the human approved rejection of database memory.
 
 Sample approval record: [human-approval.md](human-approval.md)
 
@@ -43,3 +43,4 @@ Sample approval record: [human-approval.md](human-approval.md)
 - Mailbox files use the envelope fields
 - Coordinator report does not expose private memory
 - Human approval is required before the decision is closed
+- The live run on 2026-12-27 recorded the human approval

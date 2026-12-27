@@ -17,6 +17,7 @@ Use git-tracked Markdown identity folders, Claude skills, `claude.tasks.yaml` in
 - Durability depends on files and git.
 - Governance is procedural: review, approval and audit logs, not a policy server.
 - Scale targets from a hosted platform are out of scope.
+- On 2026-12-27 the human approved keeping Markdown identity files as the source of truth. The protocol was marked `protocol_ready` after the live review.
 
 ## Alternatives considered
 

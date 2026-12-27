@@ -3,12 +3,12 @@
 - **id**: task-2026-12-26-architecture-review
 - **from**: coordinator
 - **to**: human
-- **status**: needs-approval
+- **status**: completed
 - **created**: 2026-12-26
 
 ## Summary
 
-Architect recommends rejecting a proposal to store agent memory in a database. The recommendation is not yet a decision.
+Architect recommends rejecting a proposal to store agent memory in a database. On 2026-12-27 the human approved that rejection.
 
 ## Evidence
 
@@ -17,4 +17,4 @@ Architect recommends rejecting a proposal to store agent memory in a database. T
 
 ## Required human action
 
-Approve or reject the architecture recommendation.
+None. The human decision is recorded.

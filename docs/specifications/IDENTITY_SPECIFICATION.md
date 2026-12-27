@@ -27,3 +27,16 @@ Protected identity files change only with human approval. Git history preserves 
 ## Import
 
 Imported Markdown is untrusted. Map recognized fields, keep unmapped content as reference, and never grant permissions from imported files.
+
+## Request files
+
+The current request lives in `claude.tasks.yaml`. Protocol backlog work lives in `docs/backlog/protocol.tasks.yaml`. After a task is done, remove it from the file that owns the work.
+
+## Suspend and retire
+
+See `skills/identity/references/identity-lifecycle.md`.
+
+- **Suspend** pauses activation. Files stay in place. Only the human restores the identity.
+- **Retire** closes the identity. Files stay for audit. A retired identity is not restored.
+- Both actions require human approval recorded in `LOG/`.
+- An agent cannot suspend or retire itself.

@@ -3,7 +3,7 @@
 ## Current Focus
 - Keep the example fleet coherent.
 - Execute work from `claude.tasks.yaml`.
-- Read `docs/backlog/protocol.tasks.yaml` for protocol work that is not on hold.
+- Read `docs/backlog/protocol.tasks.yaml` when the human asks for protocol backlog work.
 - Use the mailbox workflow in `docs/examples/MAILBOX_WORKFLOW.md` as the reference path.
 
 ## Next Pulse Goals

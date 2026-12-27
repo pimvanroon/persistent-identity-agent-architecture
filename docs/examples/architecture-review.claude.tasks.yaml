@@ -7,7 +7,7 @@ kind: ProjectExecutionPlan
 metadata:
   id: architecture-review
   name: Architecture review of database memory
-  status: in_progress
+  status: done
   language: en
 
 source:
@@ -25,17 +25,16 @@ goals:
 non_goals:
   - Implementing a database, broker or hosted platform.
 
-open_questions:
-  - The human still needs to approve or reject the architecture recommendation.
+open_questions: []
 
 tasks:
   - id: T001
     title: Review the database-memory proposal
-    status: in_progress
+    status: done
     depends_on: []
     suggested_agent: coordinator
     objective: Have Architect review the proposal and return a recommendation.
     acceptance_criteria:
       - Architect states whether the proposal preserves Discrete Continuity.
       - Coordinator reports the recommendation to the human.
-      - The architecture decision stays pending until the human answers.
+      - The architecture decision waits for the human. On 2026-12-27 the human approved rejection of database memory.

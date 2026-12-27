@@ -1,49 +1,35 @@
 # Current request contract.
 # Protocol backlog: docs/backlog/protocol.tasks.yaml
+# Completed tasks are removed from this file.
 
 apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 
 metadata:
-  id: update-lagging-docs
-  name: Update lagging docs
+  id: update-docs-and-readme-usage
+  name: Update docs and README usage
   version: 1.0.0
   status: done
   language: en
 
 source:
   story: >
-    Update all the docs so README, specifications, setup guides, identity notes
-    and skill descriptions match the current protocol.
+    Update all the docs and make sure it is described in README.md how to use this.
   pictures: []
   notes:
-    - P03-001 and P03-008 stay on hold.
-    - The sample architecture approval stays pending.
+    - Docs were aligned with the current protocol.
+    - README.md now describes the usage order.
+    - Completed tasks were removed from this file.
   target_repository: pimvanroon/persistent-identity-agent-architecture
 
 goals:
-  - Bring README, CLAUDE.md, setup docs and specifications up to date.
-  - Name both the current request file and the protocol backlog wherever tasks are read or inscribed.
-  - Include Angular in stack wording that still lists only .NET, React and PHP.
-  - Refresh Claude skill copies after canonical skill edits.
+  - Make README.md the complete usage guide for this workspace.
+  - Align the remaining protocol docs with the current state.
 
 non_goals:
-  - Running the live protocol proof while P03-001 is on hold.
-  - Closing the pending sample approval.
-  - Marking the protocol protocol_ready.
+  - Changing the file-and-skill architecture.
+  - Committing or pushing unless the human asks.
 
 open_questions: []
 
-tasks:
-  - id: T001
-    title: Update lagging protocol docs
-    status: done
-    depends_on: []
-    suggested_agent: architect
-    objective: Align README, specifications, setup guides, identity notes and skill descriptions with the current protocol.
-    acceptance_criteria:
-      - Docs name both claude.tasks.yaml and docs/backlog/protocol.tasks.yaml where tasks are read or inscribed.
-      - README mentions git, the private GitHub remote, and the conformance script.
-      - Stack wording includes Angular where this workspace already supports it.
-      - The sample architecture-review tasks file has the required intake fields.
-      - Canonical skills and Claude copies match after the refresh.
+tasks: []

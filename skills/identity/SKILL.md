@@ -171,6 +171,7 @@ Load `references/` files when needed.
 | `mailbox.md` | Working with the inbox/outbox pattern in detail |
 | `mailbox-envelope.md` | Writing structured mailbox task and result files |
 | `identity-files.md` | Maintaining PRINCIPLES.md, RESPONSIBILITIES.md and BOUNDARIES.md |
+| `identity-lifecycle.md` | Suspending, retiring or restoring an identity |
 | `memory-sharing.md` | Retrieving private memory or publishing a scoped share |
 | `governance.md` | Applying approval, isolation, secrets and audit rules |
 | `tools-and-peers.md` | Using MCP tools or handing work to peer agents |

@@ -16,3 +16,6 @@ secrets.json
 .idea/
 *.swp
 *~
+
+# Local second-repository install trial
+second-repository-trial/

@@ -6,7 +6,7 @@ The protocol backlog in `docs/backlog/protocol.tasks.yaml` is scored only when t
 
 ## Order
 
-1. Read open tasks. Skip `done`, `deferred` and `on_hold`.
+1. Read open tasks. Skip `done`, `deferred` and `on_hold`. Completed tasks are removed from the tasks file, so scoring uses the remaining open work.
 2. Read `agents/*/RESPONSIBILITIES.md`.
 3. Score each open task.
 4. Show the score table.

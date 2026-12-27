@@ -41,7 +41,7 @@ Use this flow when findings are complete and the human asks to implement somethi
    - Does the work in their domain
    - Posts result to their outbox
 
-4. **Coordinator reads outbox**, synthesizes, updates task status, and reports to human or takes follow-up action
+4. **Coordinator reads outbox**, synthesizes, updates task status, removes each completed task from the tasks file that owns the work, and reports to human or takes follow-up action
 
 ---
 

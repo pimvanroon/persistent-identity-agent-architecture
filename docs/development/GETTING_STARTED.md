@@ -1,6 +1,6 @@
 # Getting started
 
-To install this architecture in another repository, follow `docs/development/SETUP_NEW_REPOSITORY.md`.
+To install this architecture in another repository, follow `docs/development/SETUP_NEW_REPOSITORY.md`. The full usage order is in `README.md`.
 
 Follow this order.
 
@@ -8,7 +8,7 @@ Follow this order.
 
 In Claude, provide the story text, pictures and notes. Ask Claude to write `claude.tasks.yaml`.
 
-Follow `skills/task-intake/SKILL.md`. Leave `docs/backlog/protocol.tasks.yaml` unchanged.
+Follow `skills/task-intake/SKILL.md`. Each picture stores `file`, `description` and `open_questions`. Leave `docs/backlog/protocol.tasks.yaml` unchanged. Stop until the human confirms the file.
 
 ## 2. Detect or name the agent
 
@@ -32,6 +32,8 @@ Use your identity skill and become coordinator
 
 The agent reads `agents/coordinator/` identity files and continues as that identity.
 
+A suspended identity waits for human restore. A retired identity is not activated. See `skills/identity/references/identity-lifecycle.md`.
+
 ## 4. Create a new agent when needed
 
 ```
@@ -54,7 +56,7 @@ These skills guide work in other repositories. This workspace stays file-and-ski
 
 ## 7. Wait for approval, then inscribe
 
-Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, and update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog.
+Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog, and remove each completed task from that file.
 
 ## 8. Run a Pulse or Dream only when granted
 
@@ -76,3 +78,4 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Do not treat SOUL.md as a security control.
 - Ask the human before consequential decisions.
 - Share memory only through an explicit mailbox publication.
+- Remove a task from the tasks file once it is done.
