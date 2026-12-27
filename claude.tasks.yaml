@@ -8,7 +8,7 @@ metadata:
   id: implement-open-protocol-tasks
   name: Implement open protocol tasks
   version: 1.0.0
-  status: in_progress
+  status: done
   language: en
 
 source:
@@ -37,7 +37,7 @@ open_questions: []
 tasks:
   - id: T001
     title: Implement the open protocol tasks
-    status: in_progress
+    status: done
     depends_on: []
     suggested_agent: developer
     objective: Complete P03-002 through P03-006 and leave the on-hold tasks unchanged.

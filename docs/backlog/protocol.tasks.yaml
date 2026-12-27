@@ -267,7 +267,7 @@ phases:
       - id: P03-002
         title: Put the workspace under git
         priority: critical
-        status: in_progress
+        status: done
         depends_on: []
         suggested_agent: developer
         objective: Make identity, tasks and mailbox history durable in git.
