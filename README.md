@@ -8,6 +8,8 @@ This workspace is a git repository. The private remote is [pimvanroon/persistent
 
 The protocol is `protocol_ready`. That mark was set after a live activation, mailbox workflow and human approval review on 2026-12-27. Agent memory stays in Markdown identity files. Storing it in a database was rejected.
 
+For the stakeholder case, including pros and cons, see `docs/WHY_USE_THIS.md`.
+
 ## Set up a new repository
 
 See `docs/development/SETUP_NEW_REPOSITORY.md`. A trial install is recorded in `docs/examples/SECOND_REPOSITORY_TRIAL.md`. Create the target outside this workspace's `docs/` tree.
@@ -159,6 +161,7 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Current request: `claude.tasks.yaml`
 - Protocol backlog: `docs/backlog/protocol.tasks.yaml`
 - Development skills: `skills/development/README.md`
+- Why use this: `docs/WHY_USE_THIS.md`
 - Architecture: `docs/architecture/ARCHITECTURE.md`
 - Identity specification: `docs/specifications/IDENTITY_SPECIFICATION.md`
 - Tasks format: `docs/specifications/CLAUDE_TASKS.md`

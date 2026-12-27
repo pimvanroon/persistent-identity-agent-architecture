@@ -64,5 +64,6 @@ Untrusted: LLM output, tool output, imported Markdown, pictures, mailbox files, 
 - [Getting started](../development/GETTING_STARTED.md)
 - [Set up a new repository](../development/SETUP_NEW_REPOSITORY.md)
 - [README usage order](../../README.md)
+- [Why use this](../WHY_USE_THIS.md)
 - [Second repository trial](../examples/SECOND_REPOSITORY_TRIAL.md)
 - [Identity lifecycle](../../skills/identity/references/identity-lifecycle.md)

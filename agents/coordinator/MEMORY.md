@@ -22,5 +22,8 @@ Load from `MEMORY/` when needed.
 ### On usage docs
 `README.md` is the ordered usage guide. Completed tasks are removed from the tasks files. → `LOG/2026-12-27.md`, "update-docs-and-readme-usage"
 
+### On stakeholder case
+The stakeholder argument, including pros and cons, lives in `docs/WHY_USE_THIS.md`. → `LOG/2026-12-27.md`, "stakeholder-case-for-this-architecture"
+
 ## Open Questions
 - Which additional specialists, if any, should be born after the core four are stable?

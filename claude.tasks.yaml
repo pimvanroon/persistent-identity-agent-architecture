@@ -6,25 +6,26 @@ apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 
 metadata:
-  id: update-docs-and-readme-usage
-  name: Update docs and README usage
+  id: stakeholder-case-for-this-architecture
+  name: Stakeholder case for this architecture
   version: 1.0.0
   status: done
   language: en
 
 source:
   story: >
-    Update all the docs and make sure it is described in README.md how to use this.
+    Generate a markdown file to convince developers, lead developers, product
+    owners and other stakeholders why we should use this, including the pros
+    and cons.
   pictures: []
   notes:
-    - Docs were aligned with the current protocol.
-    - README.md now describes the usage order.
+    - The stakeholder file is docs/WHY_USE_THIS.md.
     - Completed tasks were removed from this file.
   target_repository: pimvanroon/persistent-identity-agent-architecture
 
 goals:
-  - Make README.md the complete usage guide for this workspace.
-  - Align the remaining protocol docs with the current state.
+  - Produce a stakeholder markdown file that explains why this architecture is worth using.
+  - Cover benefits, costs, risks and limits for each audience.
 
 non_goals:
   - Changing the file-and-skill architecture.
