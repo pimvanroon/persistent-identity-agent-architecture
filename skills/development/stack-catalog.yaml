@@ -1,0 +1,69 @@
+# Maps detected stacks to required development skills.
+# scripts/sync-stack-skills.ps1 reads this file.
+
+stacks:
+  dotnet:
+    markers:
+      - "*.csproj"
+      - "*.sln"
+      - "*.slnx"
+      - "global.json"
+    skills:
+      - csharp
+      - dotnet-solution
+      - aspnet-core
+      - ef-core
+      - dotnet-auth
+      - dotnet-testing
+      - dotnet-background-jobs
+      - openapi-contracts
+  react:
+    markers:
+      - "package.json:react"
+      - "package.json:react-dom"
+    skills:
+      - react-app
+      - react-data
+      - react-forms
+      - react-dotnet
+      - react-testing
+      - react-e2e
+  angular:
+    markers:
+      - "angular.json"
+      - "package.json:@angular/core"
+    skills:
+      - angular-app
+      - angular-data
+      - angular-forms
+      - angular-dotnet
+      - angular-testing
+      - angular-e2e
+  php:
+    markers:
+      - "composer.json"
+      - "*.php"
+    skills:
+      - php-language
+      - php-composer
+      - php-web
+      - laravel
+      - symfony
+      - wordpress
+      - php-data
+      - php-testing
+      - php-security
+  shared:
+    markers: []
+    skills:
+      - stack-detect
+      - dev-workflow
+      - code-review
+      - app-security
+      - docker-local
+      - ci-pipelines
+
+work_stacks:
+  - dotnet
+  - react
+  - php

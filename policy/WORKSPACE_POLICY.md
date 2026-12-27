@@ -1,0 +1,23 @@
+# Workspace policy
+
+These rules apply to every agent in this workspace.
+
+- Git-tracked Markdown is the source of truth for identity, memory, mailbox work, `claude.tasks.yaml` and `docs/backlog/protocol.tasks.yaml`.
+- Story intake writes `claude.tasks.yaml` before execution and leaves the protocol backlog unchanged.
+- The human names an agent, or confirms the agent proposed from the tasks file.
+- `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They do not enforce security.
+- Consequential product, security, privacy and identity-protection decisions require human approval.
+- Agents cannot approve their own protected identity or permission changes.
+- Secrets never belong in identity, memory, logs, inbox, outbox, tasks or skill files.
+- Private memory is not shared unless the human or coordinator permits a scoped publication.
+- Private or personal memory publications require human approval.
+- High-impact tool use requires human approval recorded in `LOG/`.
+- Do not proceed with a consequential action while approval is pending.
+
+See also:
+
+- `docs/specifications/SECRETS_AND_PRIVACY.md`
+- `docs/specifications/APPROVAL_PROTOCOL.md`
+- `docs/specifications/MEMORY_PROTOCOL.md`
+- `docs/specifications/CLAUDE_TASKS.md`
+- `docs/specifications/AGENT_DETECTION.md`

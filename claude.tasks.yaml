@@ -1,0 +1,49 @@
+# Current request contract.
+# Protocol backlog: docs/backlog/protocol.tasks.yaml
+
+apiVersion: claude.tasks/v1
+kind: ProjectExecutionPlan
+
+metadata:
+  id: implement-open-protocol-tasks
+  name: Implement open protocol tasks
+  version: 1.0.0
+  status: in_progress
+  language: en
+
+source:
+  story: >
+    Implement every protocol task that is not on hold, and create a private
+    GitHub repository under pimvanroon.
+  pictures: []
+  notes:
+    - P03-001 and P03-008 stay on hold.
+    - The private repository is the durability store for this workspace.
+  target_repository: pimvanroon/persistent-identity-agent-architecture
+
+goals:
+  - Put this workspace in a private GitHub repository.
+  - Separate the protocol backlog from the current request file.
+  - Keep Claude skill copies generated from skills/.
+  - Require complete intake and scored agent detection.
+  - Add a conformance checker that does not rewrite identity files.
+
+non_goals:
+  - Running the live protocol proof while P03-001 is on hold.
+  - Identity suspend, retire, Dream execution, or a second repository install.
+
+open_questions: []
+
+tasks:
+  - id: T001
+    title: Implement the open protocol tasks
+    status: in_progress
+    depends_on: []
+    suggested_agent: developer
+    objective: Complete P03-002 through P03-006 and leave the on-hold tasks unchanged.
+    acceptance_criteria:
+      - The workspace is a git repository with a private GitHub remote.
+      - docs/backlog/protocol.tasks.yaml holds the protocol backlog.
+      - scripts/sync-claude-skills.ps1 refreshes .claude/skills from skills/.
+      - Intake and detection require the stricter fields and score.
+      - scripts/check-conformance.ps1 reports pass or fail without editing identity files.

@@ -1,0 +1,57 @@
+# Claude task intake template
+# Create this file from story text, pictures and notes before execution.
+# Do not overwrite docs/backlog/protocol.tasks.yaml.
+
+apiVersion: claude.tasks/v1
+kind: ProjectExecutionPlan
+
+metadata:
+  id: example-request
+  name: Example request
+  status: planned
+  language: en
+
+source:
+  story: >
+    Replace this with the human story.
+  pictures: []
+  notes: []
+  target_repository: ""
+
+goals:
+  - State the outcome the human asked for.
+
+non_goals:
+  - State what this request does not include.
+
+open_questions: []
+
+tasks:
+  - id: T001
+    title: Clarify the requested change
+    status: planned
+    depends_on: []
+    suggested_agent: coordinator
+    objective: Turn the story into an executable task list.
+    acceptance_criteria:
+      - Goals, non-goals, target repository and open questions are recorded.
+
+  - id: T002
+    title: Implement the change
+    status: planned
+    depends_on: [T001]
+    suggested_agent: developer
+    objective: Make the requested code or documentation change.
+    acceptance_criteria:
+      - The change matches the story.
+      - Relevant tests or checks pass.
+
+  - id: T003
+    title: Review security and approvals
+    status: planned
+    depends_on: [T002]
+    suggested_agent: security
+    objective: Check secrets, auth and consequential decisions.
+    acceptance_criteria:
+      - Findings are reported.
+      - Consequential decisions stay pending until the human answers.

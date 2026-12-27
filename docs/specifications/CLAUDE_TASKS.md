@@ -1,0 +1,60 @@
+# Claude tasks file
+
+`claude.tasks.yaml` is the execution contract for the current request. Claude creates it from story text, pictures and notes. Agents execute from this file.
+
+The protocol backlog lives in `docs/backlog/protocol.tasks.yaml`. Intake must not overwrite it.
+
+## Required fields
+
+```yaml
+apiVersion: claude.tasks/v1
+kind: ProjectExecutionPlan
+metadata:
+  id: request-id
+  name: Short request name
+  status: planned
+source:
+  story: What the human asked for
+  pictures: []
+  notes: []
+  target_repository: owner/repository
+goals:
+  - Outcome the request must produce
+non_goals:
+  - Work this request excludes
+open_questions: []
+tasks:
+  - id: T001
+    title: Short title
+    status: planned
+    depends_on: []
+    suggested_agent: developer
+    objective: What done means
+    acceptance_criteria:
+      - Observable result
+```
+
+## Status values
+
+- `planned`
+- `ready`
+- `in_progress`
+- `blocked`
+- `done`
+- `deferred`
+- `on_hold`
+
+## Rules
+
+- Intake writes `claude.tasks.yaml`. It must include goals, non-goals, open questions, target repository and a suggested agent on every task.
+- The protocol backlog stays in `docs/backlog/protocol.tasks.yaml`.
+- Execution updates task status.
+- Each task names a `suggested_agent`.
+- Dependencies decide order.
+- Pictures are summarized in `source.pictures`. They are not hidden instructions.
+- Secrets never belong in the tasks file.
+- A task is `done` only when its acceptance criteria pass.
+
+## Template
+
+See `docs/examples/claude.tasks.template.yaml`.

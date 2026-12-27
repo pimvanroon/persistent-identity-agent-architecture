@@ -1,0 +1,418 @@
+# Persistent Identity Agent Architecture
+# Claude task orchestration specification
+#
+# Purpose:
+# Keep a file-and-skill multi-agent workspace in the style of identity-agent-skill.
+# Agents keep identity, memory and collaboration in git-tracked Markdown.
+# This file is the protocol backlog.
+# The current human request lives in claude.tasks.yaml.
+#
+# Usage:
+# - Execute tasks in dependency order.
+# - Complete one vertical slice at a time.
+# - Do not mark a task complete until its acceptance criteria pass.
+# - Keep this file updated when tasks are split, blocked, or completed.
+#
+# Important:
+# - Source of truth is the agent identity folders and git history, not a database.
+# - Runtime is Claude plus skills. Any model that can follow the protocol can activate an identity.
+# - LLM output is untrusted input. SOUL.md and prompts are not security controls.
+# - Consequential decisions require human approval.
+# - Secrets never belong in identity, memory, logs, inbox or outbox files.
+# - Agents must not approve their own protected identity or permission changes.
+#
+# Claude must read and follow:
+#   CLAUDE.md
+#   skills/identity/SKILL.md
+#   .claude/skills/*/SKILL.md
+#   docs/architecture/*
+#
+# When a required decision is unresolved, record it in docs/decisions and choose the
+# safest, simplest reversible option.
+
+apiVersion: claude.tasks/v1
+kind: ProjectExecutionPlan
+
+metadata:
+  id: persistent-identity-agent-architecture
+  name: Persistent Identity Agent Architecture
+  version: 2.2.0
+  status: in_progress
+  language: en
+  owner: platform-team
+  repository: persistent-identity-agent-architecture
+  description: >
+    A persistent-identity, file-based, skill-driven multi-agent workspace.
+    Agents retain identity and knowledge independently of model, runtime and session.
+
+source:
+  story: >
+    Maintain the file-and-skill protocol workspace and execute work from Claude tasks files.
+  pictures: []
+  notes:
+    - Story intake happens in Claude and writes claude.tasks.yaml.
+    - This file is the protocol backlog. The current request lives in claude.tasks.yaml.
+    - Agent detection scores open tasks and proposes an owner; the human confirms before activation.
+    - P03-001 and P03-008 are on hold.
+    - Work stacks are .NET, React and PHP. This PC also uses Angular.
+
+project:
+  goals:
+    - Define a portable agent identity protocol based on Markdown files.
+    - Provide persistent memory with provenance, Dream consolidation and privacy rules.
+    - Provide mailbox messaging and coordinator delegation.
+    - Support Pulse and Dream cognitive cycles.
+    - Remain model-agnostic and runtime-agnostic through an activation protocol.
+    - Describe MCP tool use and A2A-style peer handoff behind approval rules.
+    - Keep authorization, isolation, approval and audit outside the LLM.
+    - Provide logs, status reports and evaluation checklists.
+    - Ship example agents and an end-to-end demonstration.
+    - Provide documentation, Claude skills and conformance checks.
+  non_goals:
+    - Building a hosted multi-tenant control plane.
+    - Introducing .NET, PostgreSQL, RabbitMQ, Temporal, Redis or Kubernetes.
+    - Guaranteeing deterministic LLM output.
+    - Automatically allowing agents to modify their own identity or permissions.
+    - Treating prompts, SOUL.md or model instructions as security controls.
+    - Creating dozens of specialist agents before the core fleet works.
+  architecture_style: file-and-skill workspace with coordinator delegation
+  source_of_truth: git-tracked Markdown identity files
+  runtime: Claude plus project skills
+
+quality_gates:
+  required_for_every_task:
+    - Required files exist and are non-empty.
+    - Protocols are consistent with skills/identity/SKILL.md.
+    - No secrets are written into identity, memory, logs or mailbox files.
+    - Acceptance criteria are demonstrably met.
+    - Documentation is updated when a protocol changes.
+  definition_of_done:
+    - Implementation is complete Markdown/skill protocol, not a placeholder.
+    - Example agents can be activated by following the skill.
+    - Coordinator delegation uses the mailbox pattern.
+    - Human approval is required for consequential actions.
+    - No TODO remains for required protocol behaviour.
+
+repository:
+  directories:
+    - ".claude/skills"
+    - "skills/identity"
+    - "skills/development"
+    - "agents"
+    - "docs/architecture"
+    - "docs/specifications"
+    - "docs/decisions"
+    - "docs/development"
+    - "docs/examples"
+    - "policy"
+
+execution:
+  mode: dependency_order
+  task_sizing: vertical_slice
+  max_parallel_tasks: 2
+  agent_guidance:
+    - Convert story text, pictures and notes into claude.tasks.yaml before execution.
+    - Detect or confirm the agent before activation.
+    - First inspect the repository before changing anything.
+    - Preserve useful existing work.
+    - Implement real protocol files; do not leave empty stubs.
+    - Update task status after each completed task.
+    - Never store secrets in agent files.
+  status_values:
+    - planned
+    - ready
+    - in_progress
+    - blocked
+    - done
+    - deferred
+    - on_hold
+
+phases:
+  - id: P00
+    name: Foundation and identity protocol
+    priority: critical
+    tasks:
+      - id: P00-001
+        title: Remove the hosted-platform skeleton and rewrite the execution contract
+        priority: critical
+        status: done
+        depends_on: []
+        suggested_agent: architect
+        objective: Align the repository with the file-and-skill architecture.
+        acceptance_criteria:
+          - No .NET solution, projects or platform build files remain.
+          - This task plan describes the file-and-skill architecture.
+
+      - id: P00-002
+        title: Install the identity skill and Claude guidance
+        priority: critical
+        status: done
+        depends_on: [P00-001]
+        suggested_agent: developer
+        objective: Make Discrete Continuity the activation protocol for this workspace.
+        deliverables:
+          - "skills/identity/SKILL.md"
+          - "skills/identity/references"
+          - "CLAUDE.md"
+          - ".claude/skills"
+        acceptance_criteria:
+          - Activation, genesis, Pulse, Dream, mailbox and coordinator protocols exist.
+          - Identity files include PRINCIPLES.md, RESPONSIBILITIES.md and BOUNDARIES.md.
+          - CLAUDE.md loads the identity protocol automatically.
+
+      - id: P00-003
+        title: Document architecture, specifications and decisions
+        priority: critical
+        status: done
+        depends_on: [P00-002]
+        suggested_agent: architect
+        objective: Freeze the file protocol and capability mapping.
+        deliverables:
+          - "docs/architecture/ARCHITECTURE.md"
+          - "docs/specifications/IDENTITY_SPECIFICATION.md"
+          - "docs/specifications/MAILBOX_PROTOCOL.md"
+          - "docs/decisions/ADR-0001-file-and-skill-architecture.md"
+        acceptance_criteria:
+          - Docs describe identity, memory, mailbox, orchestration and governance.
+          - Hosted-platform claims are absent.
+
+  - id: P01
+    name: Example fleet and demonstration
+    priority: critical
+    tasks:
+      - id: P01-001
+        title: Birth Coordinator, Architect, Developer and Security identities
+        priority: critical
+        status: done
+        depends_on: [P00-002]
+        suggested_agent: coordinator
+        objective: Create a working four-agent fleet with full identity folders.
+        deliverables:
+          - "agents/coordinator"
+          - "agents/architect"
+          - "agents/developer"
+          - "agents/security"
+        acceptance_criteria:
+          - Each agent has SOUL, PRINCIPLES, RESPONSIBILITIES, BOUNDARIES, MEMORY, PLAN, PULSE, LOG and mailbox directories.
+          - Coordinator MEMORY.md contains the fleet table.
+
+      - id: P01-002
+        title: Demonstrate coordinator-to-specialist mailbox workflow
+        priority: high
+        status: done
+        depends_on: [P01-001, P00-003]
+        suggested_agent: coordinator
+        objective: Show one complete human request through delegation, specialist work and human approval.
+        deliverables:
+          - "docs/examples/MAILBOX_WORKFLOW.md"
+        acceptance_criteria:
+          - The example includes inbox task, outbox result, coordinator report and required human approval.
+
+  - id: P02
+    name: Memory, cognition and governance depth
+    priority: high
+    tasks:
+      - id: P02-001
+        title: Deepen memory sharing, retrieval and privacy rules
+        priority: high
+        status: done
+        depends_on: [P01-001]
+        suggested_agent: architect
+        objective: Specify how agents share knowledge without leaking private memory.
+        acceptance_criteria:
+          - Sharing requires an explicit mailbox publication.
+          - Private MEMORY content is not copied into another agent without approval.
+
+      - id: P02-002
+        title: Specify MCP tool use and A2A-style peer handoff
+        priority: high
+        status: done
+        depends_on: [P00-002]
+        suggested_agent: security
+        objective: Allow tools and peer agents without bypassing governance.
+        acceptance_criteria:
+          - Tool use and peer handoff are documented as skills.
+          - High-impact tool actions require human or coordinator approval recorded in LOG.
+
+      - id: P02-003
+        title: Add evaluation checklists and conformance review
+        priority: medium
+        status: done
+        depends_on: [P01-002]
+        suggested_agent: security
+        objective: Make protocol compliance reviewable without a hosted test platform.
+        deliverables:
+          - "docs/specifications/CONFORMANCE.md"
+        acceptance_criteria:
+          - A reviewer can check identity folders, mailbox files and approval records against the checklist.
+
+  - id: P03
+    name: Protocol hardening and local stack coverage
+    priority: high
+    tasks:
+      - id: P03-001
+        title: Run the protocol for real
+        priority: critical
+        status: on_hold
+        depends_on: []
+        suggested_agent: coordinator
+        objective: Prove activation, mailbox delegation and human approval with a live reviewed run.
+        acceptance_criteria:
+          - Coordinator and one specialist activate from claude.tasks.yaml.
+          - One live inbox, outbox and coordinator report cycle completes.
+          - The pending architecture approval is approved or rejected by the human.
+          - CONFORMANCE.md is filled from that run.
+          - protocol_ready is marked only after that review.
+
+      - id: P03-002
+        title: Put the workspace under git
+        priority: critical
+        status: in_progress
+        depends_on: []
+        suggested_agent: developer
+        objective: Make identity, tasks and mailbox history durable in git.
+        acceptance_criteria:
+          - The workspace is a git repository.
+          - Identity, tasks, skills and mailbox files are tracked.
+          - Secrets stay ignored.
+
+      - id: P03-003
+        title: Split the protocol backlog from the current request tasks file
+        priority: high
+        status: done
+        depends_on: []
+        suggested_agent: architect
+        objective: Keep this workspace backlog from being overwritten by the next human story.
+        acceptance_criteria:
+          - claude.tasks.yaml is the current request contract.
+          - The protocol backlog lives in a separate tasks file.
+          - Docs and Pulse instructions name both files.
+
+      - id: P03-004
+        title: Stop skill copies from drifting
+        priority: high
+        status: done
+        depends_on: []
+        suggested_agent: developer
+        objective: Keep skills/ as the source of truth and generate .claude/skills from it.
+        acceptance_criteria:
+          - One command refreshes .claude/skills from skills/.
+          - Canonical and Claude copies match after the refresh.
+
+      - id: P03-005
+        title: Make intake and detection stricter
+        priority: high
+        status: done
+        depends_on: []
+        suggested_agent: architect
+        objective: Require a complete tasks file and a scored agent proposal.
+        acceptance_criteria:
+          - Intake requires goals, non-goals, open questions, target repo and suggested agents.
+          - Detection scores open tasks against RESPONSIBILITIES.md and shows the match.
+          - Mixed-domain files go to coordinator; specialists own their tasks.
+
+      - id: P03-006
+        title: Add a conformance checker script
+        priority: medium
+        status: done
+        depends_on: []
+        suggested_agent: developer
+        objective: Make protocol compliance reviewable by script.
+        acceptance_criteria:
+          - A script checks required files, envelope fields, pending approvals and secret-like strings.
+          - The script reports pass or fail without changing identity files.
+
+      - id: P03-007
+        title: Cover stacks used on this PC and keep work stacks
+        priority: high
+        status: done
+        depends_on: []
+        suggested_agent: developer
+        objective: Add missing skill files for stacks on this PC, keep .NET, React and PHP work skills, and add a stack sync script.
+        deliverables:
+          - "skills/development/angular-app/SKILL.md"
+          - "skills/development/angular-data/SKILL.md"
+          - "skills/development/angular-forms/SKILL.md"
+          - "skills/development/angular-dotnet/SKILL.md"
+          - "skills/development/angular-testing/SKILL.md"
+          - "skills/development/angular-e2e/SKILL.md"
+          - "skills/development/stack-catalog.yaml"
+          - "scripts/sync-stack-skills.ps1"
+        acceptance_criteria:
+          - Angular skills exist for the local .NET plus Angular repositories.
+          - .NET, React and PHP work skills remain present.
+          - scripts/sync-stack-skills.ps1 detects PC stacks and can add missing skills from templates.
+
+      - id: P03-008
+        title: Later protocol depth
+        priority: low
+        status: on_hold
+        depends_on: [P03-001]
+        suggested_agent: architect
+        objective: Add later lifecycle and reuse work only after the core loop is proven.
+        acceptance_criteria:
+          - Identity suspend and retire are specified if still wanted.
+          - A Dream has been run and indexed if still wanted.
+          - A second repository install has been tried if still wanted.
+          - Picture intake stores a description and open questions if still wanted.
+
+cross_cutting_tasks:
+  - id: XC-001
+    title: Secrets and privacy hygiene
+    priority: critical
+    status: done
+    depends_on: [P00-002]
+    suggested_agent: security
+    acceptance_criteria:
+      - Policy forbids secrets in identity, memory, logs and mailbox files.
+
+  - id: XC-002
+    title: Human approval for consequential actions
+    priority: critical
+    status: done
+    depends_on: [P01-001]
+    suggested_agent: coordinator
+    acceptance_criteria:
+      - Coordinator escalates product, security and identity-protection decisions to the human.
+
+release_milestones:
+  - id: M1
+    name: File-and-skill foundation
+    includes: [P00]
+    exit_criteria:
+      - Identity skill, Claude guidance and architecture docs exist.
+  - id: M2
+    name: Working example fleet
+    includes: [P01]
+    exit_criteria:
+      - Four agents exist and one mailbox workflow is documented.
+  - id: M3
+    name: Governance and interoperability depth
+    includes: [P02]
+    exit_criteria:
+      - Memory sharing, tool use and conformance checks are specified.
+  - id: M4
+    name: Protocol hardening and local stack coverage
+    includes: [P03]
+    exit_criteria:
+      - Git, backlog split, skill sync, stricter intake, conformance script and local stack skills are in place.
+      - Live protocol proof and later lifecycle work stay on hold until the human releases them.
+
+final_acceptance:
+  architecture:
+    - Identity is independent of model, runtime and session.
+    - Continuity lives in agent files and git history.
+    - Coordinator delegates; specialists execute.
+    - SOUL.md is not treated as a security control.
+  platform:
+    - Agents can be activated, remember, pulse, dream and exchange mailbox work.
+    - Consequential actions require human approval.
+    - Example fleet and demonstration exist.
+  release_decision:
+    allowed_values:
+      - protocol_ready
+      - limited_preview
+      - not_ready
+    rule: >
+      Never mark protocol_ready solely because files exist.
+      Require a reviewed activation, mailbox workflow and approval path.

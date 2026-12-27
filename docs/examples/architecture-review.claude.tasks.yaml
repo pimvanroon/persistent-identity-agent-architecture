@@ -1,0 +1,33 @@
+# Sample tasks file for the mailbox workflow example.
+# Live execution uses the repository claude.tasks.yaml. This sample stays in docs/examples.
+
+apiVersion: claude.tasks/v1
+kind: ProjectExecutionPlan
+
+metadata:
+  id: architecture-review
+  name: Architecture review of database memory
+  status: in_progress
+  language: en
+
+source:
+  story: >
+    Review whether a proposal to store agent memory in a database would violate
+    this workspace architecture.
+  pictures: []
+  notes:
+    - The current source of truth is git-tracked Markdown under agents/.
+
+tasks:
+  - id: T001
+    title: Review the database-memory proposal
+    status: in_progress
+    depends_on: []
+    suggested_agent: coordinator
+    objective: Have Architect review the proposal and return a recommendation.
+    acceptance_criteria:
+      - Architect states whether the proposal preserves Discrete Continuity.
+      - Coordinator reports the recommendation to the human.
+      - The architecture decision stays pending until the human answers.
+
+open_questions: []

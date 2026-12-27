@@ -1,0 +1,44 @@
+# Example mailbox workflow
+
+This is the reference path for one human request. The sample files live in this folder so the live agent inboxes stay clean until a real task is assigned.
+
+## 1. Human request
+
+The human converts the story into `claude.tasks.yaml`.
+
+Sample tasks file: [architecture-review.claude.tasks.yaml](architecture-review.claude.tasks.yaml)
+
+Detection proposes Coordinator because the request needs Architect review. After confirmation, Coordinator asks Architect to review whether a proposed change keeps identity files as the source of truth.
+
+## 2. Coordinator loads identities
+
+Coordinator activates, reads `agents/architect/SOUL.md`, and writes a task.
+
+Sample inbox task: [coordinator-to-architect-task.md](coordinator-to-architect-task.md)
+
+## 3. Architect executes
+
+Architect activates, reads the inbox task, writes a result, and would move the processed inbox file to `inbox/processed/2026-12-26/`.
+
+Sample outbox result: [architect-review-result.md](architect-review-result.md)
+
+## 4. Coordinator reports
+
+Coordinator reads the outbox result and writes a status report.
+
+Sample report: [coordinator-status-report.md](coordinator-status-report.md)
+
+## 5. Human approval
+
+The change is consequential because it would alter architecture. Coordinator does not treat the recommendation as decided until the human approves.
+
+Sample approval record: [human-approval.md](human-approval.md)
+
+## Checks
+
+- Story intake produced `claude.tasks.yaml` before execution
+- The human confirmed Coordinator
+- Specialist identity was read before assignment
+- Mailbox files use the envelope fields
+- Coordinator report does not expose private memory
+- Human approval is required before the decision is closed

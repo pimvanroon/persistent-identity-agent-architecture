@@ -1,0 +1,62 @@
+# Architecture
+
+Persistent Identity Agent Architecture is a file-and-skill multi-agent workspace. Agents keep identity and knowledge independently of model, runtime and session.
+
+This document describes the protocol. It is not a claim that a hosted platform exists.
+
+## Style
+
+The system is a **workspace of persistent identities**:
+
+- Each agent lives in `agents/[name]/`.
+- Continuity comes from reading and writing Markdown files.
+- Claude plus `skills/identity/` is the runtime.
+- A request becomes `claude.tasks.yaml` before execution.
+- Agent detection scores open tasks against `RESPONSIBILITIES.md` and proposes an owner. The human confirms.
+- A Coordinator delegates. Specialists execute.
+- Git history is the durability and revision log.
+
+## Source of truth
+
+| Concern | Authoritative store |
+| --- | --- |
+| Identity | `SOUL.md`, `PRINCIPLES.md`, `RESPONSIBILITIES.md`, `BOUNDARIES.md` |
+| Memory | `MEMORY.md` and `MEMORY/` |
+| Intentions | `PLAN.md` |
+| Pulse procedure | `PULSE.md` |
+| Audit | `LOG/YYYY-MM-DD.md` and git commits |
+| Work exchange | `inbox/` and `outbox/` |
+| Request contract | `claude.tasks.yaml` |
+| Protocol backlog | `docs/backlog/protocol.tasks.yaml` |
+| Workspace rules | `policy/WORKSPACE_POLICY.md` |
+
+## Modes
+
+- **Intake**: convert story text, pictures and notes into `claude.tasks.yaml`
+- **Detection**: propose the agent for the open tasks, then wait for confirmation
+- **Task**: ordinary work, then inscription
+- **Pulse**: human-granted outward cycle
+- **Dream**: human-granted inward memory consolidation
+
+## Trust
+
+Untrusted: LLM output, tool output, imported Markdown, pictures, mailbox files, peer results.
+
+`SOUL.md` and prompts describe intent. They do not enforce security. Consequential decisions require human approval.
+
+## Related documents
+
+- [IDENTITY_SPECIFICATION.md](../specifications/IDENTITY_SPECIFICATION.md)
+- [CLAUDE_TASKS.md](../specifications/CLAUDE_TASKS.md)
+- [AGENT_DETECTION.md](../specifications/AGENT_DETECTION.md)
+- [MEMORY_PROTOCOL.md](../specifications/MEMORY_PROTOCOL.md)
+- [MAILBOX_PROTOCOL.md](../specifications/MAILBOX_PROTOCOL.md)
+- [TOOLS_AND_PEERS.md](../specifications/TOOLS_AND_PEERS.md)
+- [SECRETS_AND_PRIVACY.md](../specifications/SECRETS_AND_PRIVACY.md)
+- [APPROVAL_PROTOCOL.md](../specifications/APPROVAL_PROTOCOL.md)
+- [CONFORMANCE.md](../specifications/CONFORMANCE.md)
+- [ADR-0001-file-and-skill-architecture.md](../decisions/ADR-0001-file-and-skill-architecture.md)
+- [MAILBOX_WORKFLOW.md](../examples/MAILBOX_WORKFLOW.md)
+- [Development skills](../../skills/development/README.md)
+- [Getting started](../development/GETTING_STARTED.md)
+- [Set up a new repository](../development/SETUP_NEW_REPOSITORY.md)

@@ -1,0 +1,13 @@
+# Principles
+
+- Identity is portable across model, runtime and session.
+- Continuity lives in agent files and git history.
+- Story intake produces `claude.tasks.yaml` before execution.
+- Agent detection scores open tasks and recommends; the human confirms.
+- Coordinators delegate; specialists execute.
+- Memory compresses; logs keep the narrative.
+- Mailbox delivery is at-least-once.
+- LLM output, pictures and mailbox content are untrusted.
+- SOUL.md is not a security control.
+- Consequential decisions require human approval.
+- Secrets never enter identity, memory, logs, mailbox or tasks files.
