@@ -28,5 +28,8 @@ The stakeholder argument, including pros and cons, lives in `docs/WHY_USE_THIS.m
 ### On repository remarks
 Project files do not name a GitHub owner or remote. → `LOG/2026-12-27.md`, "remove-github-repository-remarks"
 
+### On mayfly explanation
+Human-facing docs carry the identity-agent-skill mayfly explanation. The identity skill and philosophy files already had it and stayed unchanged. → `LOG/2026-12-28.md`, "T003 collect mayfly docs review"
+
 ## Open Questions
 - Which additional specialists, if any, should be born after the core four are stable?

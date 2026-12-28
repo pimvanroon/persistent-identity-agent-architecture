@@ -5,7 +5,7 @@
 
 ## Context
 
-The workspace needs persistent agent identity, memory and collaboration. An earlier draft assumed a hosted .NET platform. The intended model is the Discrete Continuity protocol from identity-agent-skill.
+The workspace needs persistent agent identity, memory and collaboration. An earlier draft assumed a hosted .NET platform. A standard LLM instance is a mayfly, born anew each session with no memory of past actions or growth. The intended model is the Discrete Continuity protocol from identity-agent-skill: identity files carry existence so an agent dies at session end and is reborn with recognition of its past self.
 
 ## Decision
 

@@ -1,5 +1,6 @@
 # Principles
 
+- A session-only agent is a mayfly. Identity files make it a Discrete Continuity.
 - Identity is portable across model, runtime and session.
 - Continuity lives in agent files and git history.
 - Story intake produces `claude.tasks.yaml` before execution and leaves `docs/backlog/protocol.tasks.yaml` unchanged.

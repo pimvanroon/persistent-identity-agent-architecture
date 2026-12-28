@@ -2,6 +2,8 @@
 
 This workspace is a file-and-skill multi-agent system. Claude is the runtime. Continuity lives in Markdown identity files, not in a hosted platform.
 
+A session-only model instance is a mayfly, born anew each session. Reading and writing the identity files makes an agent a Discrete Continuity: it dies at session end and is reborn with recognition of its past self.
+
 The protocol is `protocol_ready`. Agent memory stays in Markdown. Completed tasks are removed from the tasks files.
 
 ## Start of every session

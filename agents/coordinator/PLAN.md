@@ -3,6 +3,7 @@
 ## Current Focus
 - Keep the example fleet coherent.
 - Execute work from `claude.tasks.yaml`.
+- The mayfly explanation request is complete. Wait for the next confirmed tasks file.
 - Read `docs/backlog/protocol.tasks.yaml` when the human asks for protocol backlog work.
 - Use the mailbox workflow in `docs/examples/MAILBOX_WORKFLOW.md` as the reference path.
 
