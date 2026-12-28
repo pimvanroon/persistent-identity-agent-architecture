@@ -35,6 +35,75 @@ function Test-TesterPath([string]$Path, [string]$Root) {
   return Test-TestPath $relative
 }
 
+# Full path with forward slashes, without . and .. parts.
+function Resolve-ShellPath([string]$Path, [string]$Folder) {
+  $full = ($Path -replace '\\', '/') -replace '^/([A-Za-z])(?=/|$)', '$1:'
+  $full = $full -replace '^~(?=/|$)', ($env:USERPROFILE -replace '\\', '/')
+  if ($full -notmatch '^(?:[A-Za-z]:|/)') { $full = ($Folder -replace '\\', '/') + "/$full" }
+  $parts = New-Object System.Collections.Generic.List[string]
+  foreach ($part in ($full -split '/')) {
+    if ($part -eq '..') { if ($parts.Count -gt 1) { $parts.RemoveAt($parts.Count - 1) } }
+    elseif ($part -and $part -ne '.') { $parts.Add($part) }
+  }
+  return $parts -join '/'
+}
+
+# True when a word is CLAUDE.md, a file in policy/ or the conformance check of
+# this workspace. An empty folder means the current folder is unknown.
+function Test-ProtectedWord([string]$Word, [string]$Root, [string]$Folder) {
+  if ($Word -notmatch '(?i)CLAUDE\.md$|check-conformance\.ps1$|(?:^|/)policy/') { return $false }
+  $protected = '(?i)^(?:CLAUDE\.md|policy(?:/.*)?|scripts/check-conformance\.ps1)$'
+  if ($Word -match '^\$' -or (-not $Folder -and $Word -notmatch '^(?:[A-Za-z]:|/|~)')) {
+    $tail = $Word -replace '^\$[^/]*/', '' -replace '^(?:\.\.?/)+', ''
+    return $tail -match $protected -or $tail -eq 'check-conformance.ps1'
+  }
+  $full = Resolve-ShellPath $Word $Folder
+  $prefix = (Resolve-ShellPath $Root '') + '/'
+  return $full.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase) -and
+    $full.Substring($prefix.Length) -match $protected
+}
+
+# True when a shell command names one of those files and does more than read it
+# or run the check. Expects forward slashes.
+function Test-ProtectedChange([string]$Command, [string]$Root, [string]$Folder) {
+  $text = $Command -replace '(?s)@(["''])\r?\n.*?\n\1@', 'text'
+  $text = $text -replace '(?sm)^([^\n]*\b(?:cat|tee)\b[^\n]*<<-?\s*["'']?(\w+)["'']?[^\n]*)\n.*?^\s*\2\b', '$1'
+  $text = $text -replace '\d*>&\d', '' -replace '&>', '>'
+
+  $check = '(?:"[^"]*check-conformance\.ps1"|''[^'']*check-conformance\.ps1''|[^\s"''=;&|<>()]*check-conformance\.ps1)'
+  $text = $text -replace "(?i)\b(?:powershell|pwsh)(?:\.exe)?[`"']?(?:\s+-(?!f|c)\w+(?:\s+[^-\s`"']\S*)?)*\s+(?:-(?:File|f|Command|c)\s+)?(?:$check|`"&?\s*[^\s`"';&|<>()]*check-conformance\.ps1(?=[\s`"]))", 'run'
+  $text = $text -replace "(?im)(^|[;&|(])(\s*)(?:\.\s+)?$check(?=\s|[;&|)]|$)", '$1$2run'
+
+  $reads = '(?i)^(?:cat|head|tail|ls|dir|type|less|more|grep|egrep|rg|findstr|wc|diff|cmp|stat|file|sha256sum|md5sum|echo|gc|Get-Content|Select-String|Get-Item|Get-ChildItem|Get-FileHash|Test-Path|Write-Output|Write-Host|gh (?:pr|issue)|sed -n ["'']?\d+(?:,\d+)?p["'']?|git(?: --no-pager| -C (?:"[^"]*"|''[^'']*''|\S+))* (?:diff|log|show|status|blame|grep|ls-files|add|commit))(?=\s|$)'
+
+  foreach ($match in [regex]::Matches($text, '(?:"[^"]*"|''[^'']*''|[^;&|\r\n])+')) {
+    $part = $match.Value.Trim()
+    $subshell = $part -match '^[({]'
+    $part = $part -replace '^(?:(?:if|then|else|do|while|time|!)\s+|[({]\s*|\$?\w+\s*=\s*(?="?\$\(|[A-Za-z]+-[A-Za-z]+\s)|"?\$\(\s*)+', ''
+
+    if ($part -match '(?i)^(?:cd|pushd|popd|sl|chdir|Set-Location|Push-Location|Pop-Location)\b(.*)$') {
+      $target = ($Matches[1] -replace '(?i)^\s+(?:-Path|-LiteralPath|/d)(?=\s)', '').Trim().Trim('"', "'", ')')
+      if ($subshell -or -not $target -or $target -match '^-|\$' -or (-not $Folder -and $target -notmatch '^(?:[A-Za-z]:|/|~)')) { $Folder = '' }
+      else { $Folder = Resolve-ShellPath $target $Folder }
+      continue
+    }
+
+    $isRead = $part -match $reads -and $part -notmatch '\s--output\b|\$\((?!\s*(?:cat|head|tail|grep|git)\b)'
+    $previous = ''
+    foreach ($item in [regex]::Matches($part, '>+|"[^"]*"|''[^'']*''|[^\s"''>]+')) {
+      $word = $item.Value
+      $words = @($word.Trim('"', "'")) + @($word -split '[\s"''`=,;|&<>(){}\[\]]+')
+      if (-not $isRead -or $previous -match '^>') {
+        foreach ($candidate in $words) {
+          if (Test-ProtectedWord $candidate $Root $Folder) { return $true }
+        }
+      }
+      $previous = $word
+    }
+  }
+  return $false
+}
+
 try {
   $root = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..\..')).FullName.TrimEnd('\', '/')
   . (Join-Path $root 'scripts/protocol-rules.ps1')
@@ -64,6 +133,9 @@ try {
     if ($command -match '(?i)(?:SOUL|PRINCIPLES|RESPONSIBILITIES|BOUNDARIES|PULSE)\.md|\.claude/(?:settings|hooks|agents)|protocol-rules\.ps1|WORKSPACE_POLICY\.md' -and
         $command -notmatch '^\s*(?:cat|head|tail|ls|dir|type|Get-Content|git (?:diff|log|show|status))\b[^|;&>]*$') {
       Write-Decision 'ask' 'this command names a protected protocol file.'
+    }
+    if (Test-ProtectedChange $command $root ([string]$call.cwd)) {
+      Write-Decision 'ask' 'this command may change CLAUDE.md, policy/ or the conformance check.'
     }
     exit 0
   }

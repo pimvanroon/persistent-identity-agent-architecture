@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Protected identity files, `CLAUDE.md`, `policy/` and the controls themselves change only with approval | `permissions.ask` in `.claude/settings.json` | The human gets a prompt |
 | A shell command that names a protected identity file, `WORKSPACE_POLICY.md`, `protocol-rules.ps1`, the controls in `.claude/` or private memory needs approval, often also when it only reads | `.claude/hooks/protocol-guard.ps1` | The human gets a prompt |
+| A shell command that may change `CLAUDE.md`, a file in `policy/` or `scripts/check-conformance.ps1` needs approval. Plain reading, `git add`, `git commit` and running the check do not | `.claude/hooks/protocol-guard.ps1` | The human gets a prompt |
 | Push, hard reset and clean need approval | `permissions.ask`, and `.claude/hooks/protocol-guard.ps1` for forms such as `git -C <folder> push` | The human gets a prompt |
 | No secrets in protocol files | `.claude/hooks/protocol-guard.ps1` | The write is denied |
 | Mailbox files are valid, task ids are unique, reviews are independent | `.claude/hooks/protocol-guard.ps1` | The write is denied, with the reason |
@@ -34,13 +35,13 @@ A session that is not a specialist subagent belongs to the first agent whose mem
 
 ## What it does not cover
 
-- A shell command or script that changes files without naming a protected path. The conformance check finds invalid mail and secrets afterwards.
+- A shell command or script that changes files without naming a protected path, such as a wildcard, a whole parent folder or a path built in a variable. The conformance check finds invalid mail and secrets afterwards.
 - Push, hard reset and clean through a git alias, a script or another program.
 - The tester's shell. It needs one to run tests, so a command, script or test can still change product code. The reviewer checks the diff.
 - The reviewer and tester limits in a session that only activates the identity. They apply to the subagents, and to a session started with `claude --agent reviewer`.
 - Test folders are recognized by name, such as `tests/`, `__tests__/`, `Shop.Tests/` or `cart.test.ts`. Product code in a folder with such a name is not protected. Test runner configuration outside such a folder is.
 - The order of the flow. The guard does not check that a test or review took place, or that `reviews` names every task.
-- A shell command that changes `CLAUDE.md` or `scripts/check-conformance.ps1`. Only an edit with the Edit or Write tool asks.
+
 - A broad search over `agents/` that returns lines from private memory.
 - An edit of an existing mailbox file. Only the conformance check validates the result.
 - Secrets without a recognizable key or format.
