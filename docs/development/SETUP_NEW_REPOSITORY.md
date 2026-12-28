@@ -126,10 +126,11 @@ Then birth the specialists the repository needs. The core fleet is:
 | `architect` | Architecture and design |
 | `developer` | Implementation |
 | `security` | Security review and boundaries |
-| `tester` | Tests against the acceptance criteria |
+| `tester` | Unit, integration and end-to-end tests against the acceptance criteria |
 | `reviewer` | Independent, read-only review |
+| `documenter` | Human-facing documentation |
 
-Keep the names `tester` and `reviewer`. The guard and the mail rules recognize these agents by name.
+Keep the names `tester`, `reviewer` and `documenter`. The guard and the mail rules recognize these agents by name.
 
 Each new agent needs the full identity folder:
 
@@ -138,7 +139,7 @@ Each new agent needs the full identity folder:
 - `LOG/YYYY-MM-DD.md`
 - `inbox/`, `inbox/processed/`, `outbox/`
 
-Each specialist also needs a subagent file `.claude/agents/[name].md`. Files for `architect`, `developer`, `security`, `tester` and `reviewer` came with the copy. Rename, add or remove files so they match the agents you birth.
+Each specialist also needs a subagent file `.claude/agents/[name].md`. Files for `architect`, `developer`, `security`, `tester`, `reviewer` and `documenter` came with the copy. Rename, add or remove files so they match the agents you birth.
 
 Update coordinator `MEMORY.md` with the fleet table for this repository.
 
@@ -159,7 +160,7 @@ Follow the usage order in `README.md`:
 
 1. Convert the story, pictures and notes into `claude.tasks.yaml`
 2. Open the repository so `CLAUDE.md` loads the identity protocol
-3. Detect or name the agent, then confirm
+3. Detect or name the agent, then confirm unless that role is `yolo`
 4. Activate the confirmed identity
 5. Execute the open tasks. Application code goes from `developer` to `tester` to `reviewer` until the last required verdict is `pass`
 6. Load development skills when the work is application code

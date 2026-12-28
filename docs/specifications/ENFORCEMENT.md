@@ -6,7 +6,7 @@
 
 | Rule | Control | Effect |
 | --- | --- | --- |
-| Protected identity files, `CLAUDE.md`, `policy/` and the controls themselves change only with approval | `permissions.ask` in `.claude/settings.json` | The human gets a prompt |
+| Protected identity files, `CLAUDE.md`, `policy/` including `WORKSPACE_MODE.yaml`, and the controls themselves change only with approval | `permissions.ask` in `.claude/settings.json` | The human gets a prompt |
 | A shell command that names a protected identity file, `WORKSPACE_POLICY.md`, `protocol-rules.ps1`, the controls in `.claude/` or private memory needs approval, often also when it only reads | `.claude/hooks/protocol-guard.ps1` | The human gets a prompt |
 | A shell command that may change `CLAUDE.md`, a file in `policy/` or `scripts/check-conformance.ps1` needs approval. Plain reading, `git add`, `git commit` and running the check do not | `.claude/hooks/protocol-guard.ps1` | The human gets a prompt |
 | Push, hard reset and clean need approval | `permissions.ask`, and `.claude/hooks/protocol-guard.ps1` for forms such as `git -C <folder> push` | The human gets a prompt |
@@ -15,6 +15,7 @@
 | The reviewer takes only reviews, and a completed test or review has a verdict | `.claude/hooks/protocol-guard.ps1` | The write is denied, with the reason |
 | The `reviewer` subagent writes only in `agents/reviewer/`, also outside the workspace, and its shell runs only read-only git commands and the move of its own inbox task | `.claude/hooks/protocol-guard.ps1` | The call is denied |
 | The `tester` subagent writes only in `agents/tester/` and in test folders and test files of a git repository | `.claude/hooks/protocol-guard.ps1` | The write is denied |
+| The `documenter` subagent writes only in `README.md`, `docs/` and `agents/documenter/` | `.claude/hooks/protocol-guard.ps1` | The write is denied |
 | `reviewer` and `tester` have no MCP, notebook or subagent tools | `tools` in `.claude/agents/` | The tool is not available |
 | Inside `agents/`, a specialist subagent writes only in its own folder and in inboxes | `.claude/hooks/protocol-guard.ps1` | The write is denied |
 | An approval record in `agents/` that says `approved` comes from the human | `.claude/hooks/protocol-guard.ps1` | The human gets a prompt |

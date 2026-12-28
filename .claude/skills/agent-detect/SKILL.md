@@ -5,7 +5,7 @@ description: Proposes the best fleet agent for the open tasks in claude.tasks.ya
 
 # Agent detect
 
-Propose an agent. Do not activate until the human confirms, unless the human already named the agent.
+Propose an agent. Do not activate until the human confirms, unless the human already named the agent, or the detection role is `yolo` in `policy/WORKSPACE_MODE.yaml`.
 
 ## Inputs
 
@@ -39,8 +39,8 @@ Show the score table before proposing an owner.
 3. Score each open task and show the table.
 4. Propose the task owner, or `coordinator` when the file spans domains.
 5. Tell the human the proposal, the scores, and why.
-6. Wait for confirmation or a different named agent.
-7. After confirmation, activate that identity and execute.
+6. If the detection role is `gated`, wait for confirmation or a different named agent. If that role is `yolo`, activate the proposed agent.
+7. After confirmation, or after a YOLO proposal, activate that identity and execute. Never commit or push unless the human asks.
 
 ## Rules
 
@@ -48,13 +48,14 @@ Show the score table before proposing an owner.
 - Coordinator delegates. Coordinator does not take specialist work.
 - Do not propose an agent for a review of its own task, whatever the score.
 - Propose `reviewer` for a review task, `security` when it judges security, and `architect` when it judges architecture.
-- Propose `tester` for writing or running tests against the acceptance criteria.
+- Propose `tester` for writing or running unit tests, integration tests or end-to-end tests against the acceptance criteria.
+- Propose `documenter` for writing or updating human-facing documentation.
 - `reviewer` only takes tasks that have `reviews`.
-- Detection is a recommendation. The human confirmation is the activation command.
+- Detection is a recommendation. The human confirmation is the activation command, unless the detection role is `yolo`.
 - If no fleet agent owns the domain, stop and ask the human.
 
 ## Verification
 
 - The proposal includes the score table
-- Human confirmed the agent before activation
+- Human confirmed the agent before activation, unless the detection role is `yolo`
 - Mixed-domain files went to coordinator

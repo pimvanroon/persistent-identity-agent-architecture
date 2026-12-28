@@ -16,9 +16,11 @@ The system is a **workspace of persistent identities**:
 - Continuity comes from reading and writing Markdown files.
 - Claude plus `skills/identity/` is the runtime.
 - A request becomes `claude.tasks.yaml` before execution.
-- Agent detection scores open tasks against `RESPONSIBILITIES.md` and proposes an owner. The human confirms.
+- Agent detection scores open tasks against `RESPONSIBILITIES.md` and proposes an owner. The human confirms, unless that role is `yolo`.
+- Each role can be toggled between `gated` and `yolo` in `policy/WORKSPACE_MODE.yaml`. YOLO never commits or pushes.
 - A Coordinator delegates. Specialists execute, as subagents from `.claude/agents/`.
 - Application work goes from implementation to testing to independent review, and repeats until the last required verdict is `pass`.
+- Human-facing documentation goes to Documenter. Tester owns unit tests, integration tests and end-to-end tests.
 - Git history is the durability and revision log.
 
 ## Source of truth
@@ -34,13 +36,15 @@ The system is a **workspace of persistent identities**:
 | Request contract | `claude.tasks.yaml` |
 | Protocol backlog | `docs/backlog/protocol.tasks.yaml` |
 | Workspace rules | `policy/WORKSPACE_POLICY.md` |
+| Mode toggles | `policy/WORKSPACE_MODE.yaml` |
 | Subagent definitions | `.claude/agents/` |
 | Enforced rules | `.claude/settings.json`, `.claude/hooks/protocol-guard.ps1` and `scripts/protocol-rules.ps1` |
 
 ## Modes
 
 - **Intake**: convert story text, pictures and notes into `claude.tasks.yaml`
-- **Detection**: score the open tasks, propose the agent, then wait for confirmation
+- **Detection**: score the open tasks, propose the agent, then wait for confirmation unless that role is `yolo`
+- **Gated / YOLO**: per-role toggles in `policy/WORKSPACE_MODE.yaml`. Default is gated. YOLO runs plan, build, test and review without step confirmation and never commits or pushes
 - **Task**: ordinary work, then inscription
 - **Pulse**: human-granted outward cycle
 - **Dream**: human-granted inward memory consolidation
@@ -76,5 +80,6 @@ Permission rules and a guard hook in Claude Code stop or question part of the mi
 - [Set up a new repository](../development/SETUP_NEW_REPOSITORY.md)
 - [README usage order](../../README.md)
 - [Why use this](../WHY_USE_THIS.md)
+- [YOLO mode](../specifications/YOLO_MODE.md)
 - [Second repository trial](../examples/SECOND_REPOSITORY_TRIAL.md)
 - [Identity lifecycle](../../skills/identity/references/identity-lifecycle.md)

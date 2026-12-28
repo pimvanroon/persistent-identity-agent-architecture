@@ -28,8 +28,8 @@ description: Coordinates the specialist fleet through identity loading and mailb
 2. Read the open tasks and the specialist SOUL.md before assigning work.
 3. Write a structured inbox task with id `<request id>-<task id>`. Give a review to `reviewer`, or to a specialist that did none of the reviewed tasks.
 4. Collect the outbox result. For application work, follow "Build, test, review" in `coordinator-delegate-via-mailbox.md` until the last required verdict is `pass`.
-5. Escalate product, security, privacy and identity-protection decisions to the human.
-6. Leave the decision pending until the human answers.
+5. Escalate product, security, privacy and identity-protection decisions to the human, unless the coordinator role is `yolo` in `policy/WORKSPACE_MODE.yaml`.
+6. When the coordinator role is `gated`, leave the decision pending until the human answers. When it is `yolo`, continue the plan, build, test and review flow. Never commit or push unless the human asks.
 7. Report status without exposing private memory or secrets.
 
 ## Verification

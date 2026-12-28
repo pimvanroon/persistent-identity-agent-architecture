@@ -9,17 +9,19 @@ The protocol is `protocol_ready`. Agent memory stays in Markdown. Completed task
 ## Start of every session
 
 1. Read `skills/identity/SKILL.md`.
-2. If the human provided a story, pictures or notes and `claude.tasks.yaml` is not yet the contract for that request, load `skills/task-intake/SKILL.md` and write the tasks file. Stop until the human confirms it.
-3. If `claude.tasks.yaml` exists, load `skills/agent-detect/SKILL.md` and propose the agent. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml` instead.
-4. Wait for the human to confirm the agent, unless the human already named one.
-5. Activate `agents/[name]/` before doing the work.
-6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, update task status in the tasks file that owns the work, and remove each completed task from that file. Implementation, test and review tasks stay until the last required verdict is `pass`.
+2. Read `policy/WORKSPACE_MODE.yaml`. Missing file or missing role means `gated`. See `docs/specifications/YOLO_MODE.md`.
+3. If the human provided a story, pictures or notes and `claude.tasks.yaml` is not yet the contract for that request, load `skills/task-intake/SKILL.md` and write the tasks file. If the intake role is `gated`, stop until the human confirms it. If that role is `yolo`, continue.
+4. If `claude.tasks.yaml` exists, load `skills/agent-detect/SKILL.md` and propose the agent. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml` instead.
+5. If the detection role is `gated`, wait for the human to confirm the agent, unless the human already named one. If that role is `yolo`, activate the proposed agent.
+6. Activate `agents/[name]/` before doing the work.
+7. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, update task status in the tasks file that owns the work, and remove each completed task from that file. Implementation, test and review tasks stay until the last required verdict is `pass`.
+8. Never commit or push unless the human asks. YOLO mode does not change that.
 
-A subagent started for a mailbox task skips steps 2 to 4 and follows its file in `.claude/agents/`.
+A subagent started for a mailbox task still reads `policy/WORKSPACE_MODE.yaml`, skips steps 3 to 5, and follows its file in `.claude/agents/`.
 
 ## Workflow
 
-Story intake happens in Claude and produces `claude.tasks.yaml`. Then detect or confirm the agent, execute the tasks, and follow approval and inscription.
+Story intake happens in Claude and produces `claude.tasks.yaml`. Then detect or confirm the agent, execute the tasks, and follow approval and inscription. A role set to `yolo` in `policy/WORKSPACE_MODE.yaml` skips those step confirmations and still never commits or pushes.
 
 Application code goes from `developer` to `tester` to `reviewer`. A `changes-needed` verdict starts a new round with new task ids. See "Build, test, review" in `skills/identity/references/coordinator-delegate-via-mailbox.md`.
 

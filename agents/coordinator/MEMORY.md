@@ -34,5 +34,11 @@ Human-facing docs carry the identity-agent-skill mayfly explanation. The identit
 ### On testing and review
 Application work goes from Developer to Tester to Reviewer until the last verdict is `pass`. → `LOG/2026-12-28.md`, "add tester and reviewer"
 
+### On YOLO mode
+Each role is `gated` or `yolo` in `policy/WORKSPACE_MODE.yaml`. Default is gated. YOLO never commits or pushes. The human asked for full YOLO on each role in this workspace. → `LOG/2026-12-28.md`, "full YOLO for each role"
+
+### On documentation and tests
+Documenter owns human-facing docs. Tester is the only test role and owns unit, integration and end-to-end tests. → `LOG/2026-12-28.md`, "2026-12-28-docs-and-test-roles"
+
 ## Open Questions
 - None.

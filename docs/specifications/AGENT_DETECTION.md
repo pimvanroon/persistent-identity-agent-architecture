@@ -31,9 +31,10 @@ For each open task and specialist:
 
 ## Rules
 
-- Detection recommends. The human confirms.
+- Detection recommends. The human confirms, unless the detection role is `yolo` in `policy/WORKSPACE_MODE.yaml`.
 - If the human already named an agent, skip detection and activate that agent.
 - Coordinator is the proposal when one file needs more than one specialist.
 - A specialist does not take another agent's domain.
 - A review task goes to `reviewer`. A security review goes to `security`, and an architecture review may go to `architect`.
-- Writing and running tests against the acceptance criteria goes to `tester`.
+- Writing and running unit tests, integration tests or end-to-end tests against the acceptance criteria goes to `tester`.
+- Writing or updating human-facing documentation goes to `documenter`.

@@ -8,7 +8,7 @@ Follow this order.
 
 In Claude, provide the story text, pictures and notes. Ask Claude to write `claude.tasks.yaml`.
 
-Follow `skills/task-intake/SKILL.md`. Each picture stores `file`, `description` and `open_questions`. Leave `docs/backlog/protocol.tasks.yaml` unchanged. Stop until the human confirms the file.
+Follow `skills/task-intake/SKILL.md`. Each picture stores `file`, `description` and `open_questions`. Leave `docs/backlog/protocol.tasks.yaml` unchanged. Read `policy/WORKSPACE_MODE.yaml`. If the intake role is `gated`, stop until the human confirms the file. If that role is `yolo`, continue.
 
 ## 2. Detect or name the agent
 
@@ -22,7 +22,7 @@ Or name the agent yourself:
 Use your identity skill and become coordinator
 ```
 
-Confirm the proposal before activation. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml`.
+Confirm the proposal before activation, unless the detection role is `yolo`. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml`.
 
 ## 3. Activate an existing agent
 
@@ -46,7 +46,7 @@ Follow `skills/identity/references/genesis.md`. A specialist also gets a subagen
 
 ## 5. Execute the tasks
 
-Work open tasks in dependency order. If the work needs more than one specialist, Coordinator writes a specialist inbox file, the specialist writes an outbox result, and Coordinator reports back. Application code goes from `developer` to `tester` to `reviewer`, and back to `developer` when a verdict is `changes-needed`.
+Work open tasks in dependency order. If the work needs more than one specialist, Coordinator writes a specialist inbox file, the specialist writes an outbox result, and Coordinator reports back. Application code goes from `developer` to `tester` to `reviewer`, and back to `developer` when a verdict is `changes-needed`. Human-facing documentation goes to `documenter`.
 
 See `docs/examples/MAILBOX_WORKFLOW.md`.
 
@@ -58,7 +58,7 @@ These skills guide work in other repositories. This workspace stays file-and-ski
 
 ## 7. Wait for approval, then inscribe
 
-Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog, and remove each completed task from that file. Implementation, test and review tasks stay until the last required verdict is `pass`.
+When the active role is `gated`, consequential decisions stay pending until the human answers. When that role is `yolo`, continue plan, build, test and review. Never commit or push unless the human asks. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog, and remove each completed task from that file. Implementation, test and review tasks stay until the last required verdict is `pass`.
 
 Claude Code also asks you before protected files change and before a push. Read the whole command first: one approval covers everything it does. See `docs/specifications/ENFORCEMENT.md`.
 

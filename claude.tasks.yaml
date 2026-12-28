@@ -6,30 +6,39 @@ apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 
 metadata:
-  id: add-mayfly-explanation
-  name: Add the mayfly explanation to relevant docs
+  id: 2026-12-28-docs-and-test-roles
+  name: Add documentation role and name test coverage
   version: 1.0.0
   status: done
   language: en
 
 source:
   story: >
-    Add the mayfly explanation from the identity-agent-skill from jopie64 to all relevant docs.
+    Add a role for documentation and writing unit tests, e2e and similar tests
+    if that is not already present.
   pictures: []
   notes:
-    - The mayfly explanation was added to README.md, CLAUDE.md, docs/WHY_USE_THIS.md, docs/architecture/ARCHITECTURE.md, docs/architecture/PRINCIPLES.md, docs/specifications/IDENTITY_SPECIFICATION.md and docs/decisions/ADR-0001-file-and-skill-architecture.md.
-    - skills/identity/SKILL.md and skills/identity/references/philosophy.md were left unchanged because they already mention mayfly.
-    - The identity-agent-skill attribution remains.
-    - Completed tasks were removed from this file.
+    - Tester already exists and writes tests against acceptance criteria. Do not add a second test role.
+    - Tester does not name unit tests or end-to-end tests. Extend tester to own unit, integration and end-to-end tests.
+    - No documentation role exists. Developer only keeps docs consistent. Add a documentation role named documenter.
+    - Documenter writes and updates human-facing docs. It does not implement application code or tests.
+    - Add documenter to the fleet, the mode toggle, detection, the subagent file and the usage docs.
+    - The human asked for full YOLO on each role, so documenter is listed as yolo.
+    - This request is protocol and identity work, not application code, so the tester task is left out.
+    - The human asked to add the missing role, which is the approval to birth documenter.
   target_repository: persistent-identity-agent-architecture
 
 goals:
-  - Put the identity-agent-skill mayfly explanation into every relevant document in this workspace.
+  - Add a documentation role that owns writing and updating docs.
+  - Make tester the owner of unit tests, integration tests and end-to-end tests.
+  - Keep the existing tester role instead of creating a second test role.
 
 non_goals:
-  - Deleting the git remote or the GitHub repository.
-  - Removing the identity-agent-skill attribution.
+  - Replacing developer or reviewer.
+  - Writing application tests in this request.
+  - Automatic git commit or push.
   - Committing or pushing unless the human asks.
+  - Overwriting docs/backlog/protocol.tasks.yaml with this request.
 
 open_questions: []
 

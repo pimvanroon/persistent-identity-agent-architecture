@@ -16,9 +16,25 @@ For the stakeholder case, including pros and cons, see `docs/WHY_USE_THIS.md`.
 
 See `docs/development/SETUP_NEW_REPOSITORY.md`. A trial install is recorded in `docs/examples/SECOND_REPOSITORY_TRIAL.md`. Create the target outside this workspace's `docs/` tree.
 
+## Mode toggle
+
+Each role is `gated` or `yolo` in `policy/WORKSPACE_MODE.yaml`. The default is `gated` for every role.
+
+- `gated`: the current confirmation and approval steps stay in force for that role.
+- `yolo`: that role plans, builds, tests and reviews without waiting for those step confirmations.
+
+To turn one role on:
+
+```yaml
+roles:
+  developer: yolo
+```
+
+Leave the other roles `gated` if they should still wait. Only you change these values. YOLO mode never commits or pushes. See `docs/specifications/YOLO_MODE.md`.
+
 ## How to use this workspace
 
-Follow these steps in order.
+Follow these steps in order. In gated mode, wait at each confirmation. In YOLO mode, a toggled role continues without that wait.
 
 ### 1. Turn the story into a Claude tasks file
 
@@ -28,7 +44,7 @@ In Claude, convert the request into `claude.tasks.yaml`:
 - pictures, screenshots or mockups
 - notes, constraints and acceptance criteria
 
-Use `skills/task-intake/SKILL.md` and `docs/examples/claude.tasks.template.yaml`. Intake writes the tasks file. It does not execute the work. Stop until you confirm the file.
+Use `skills/task-intake/SKILL.md` and `docs/examples/claude.tasks.template.yaml`. Intake writes the tasks file. It does not execute the work. If the intake role is `gated`, stop until you confirm the file. If that role is `yolo`, continue.
 
 Each picture in the tasks file stores:
 
@@ -57,11 +73,12 @@ If you do not name an agent, Claude scores the open tasks against each agent's `
 - architecture and design → `architect`
 - implementation → `developer`
 - security, secrets, approvals → `security`
-- tests against the acceptance criteria → `tester`
+- unit, integration and end-to-end tests against the acceptance criteria → `tester`
 - independent review → `reviewer`
+- human-facing documentation → `documenter`
 - work that crosses those domains → `coordinator`
 
-Confirm the proposal, or name a different agent. Detection recommends. You confirm.
+Confirm the proposal, or name a different agent. Detection recommends. You confirm, unless the detection role is `yolo`.
 
 See `docs/specifications/AGENT_DETECTION.md`.
 
@@ -146,13 +163,15 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 | Architect | `agents/architect/` | Architecture and design |
 | Developer | `agents/developer/` | Implementation |
 | Security | `agents/security/` | Security review and boundaries |
-| Tester | `agents/tester/` | Tests against the acceptance criteria |
+| Tester | `agents/tester/` | Unit, integration and end-to-end tests against the acceptance criteria |
 | Reviewer | `agents/reviewer/` | Independent, read-only review |
+| Documenter | `agents/documenter/` | Human-facing documentation |
 
 ## Rules that always apply
 
 - Convert the story into `claude.tasks.yaml` before execution.
-- Confirm the agent before the work starts.
+- Confirm the agent before the work starts, unless that role is `yolo`.
+- Never commit or push unless you ask. YOLO mode does not change that.
 - Keep secrets out of identity, memory, logs, mailbox, tasks and skill files.
 - Treat `SOUL.md` and prompts as intent, not as security controls. The hook and permission rules in `.claude/` enforce part of the protocol.
 - Give a review to an agent that did none of the reviewed work.
@@ -178,6 +197,8 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Memory: `docs/specifications/MEMORY_PROTOCOL.md`
 - Tools and peers: `docs/specifications/TOOLS_AND_PEERS.md`
 - Approval: `docs/specifications/APPROVAL_PROTOCOL.md`
+- YOLO mode: `docs/specifications/YOLO_MODE.md`
+- Mode toggle: `policy/WORKSPACE_MODE.yaml`
 - Conformance: `docs/specifications/CONFORMANCE.md`
 - Enforcement: `docs/specifications/ENFORCEMENT.md`
 - Skill refresh: `scripts/sync-claude-skills.ps1`

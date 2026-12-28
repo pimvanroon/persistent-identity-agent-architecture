@@ -5,7 +5,8 @@
 .DESCRIPTION
   Denies: secrets in protocol files, invalid mailbox files, a specialist
   subagent writing in another agent's folder, the reviewer changing anything
-  outside its own folder, and the tester editing anything but tests.
+  outside its own folder, the tester editing anything but tests, and the
+  documenter editing anything but documentation.
   Asks the human: recording an approval, reading or changing another agent's
   private memory, shell commands that name protected files or private memory,
   and push, hard reset or clean in a form the permission rules do not match.
@@ -33,6 +34,13 @@ function Test-TesterPath([string]$Path, [string]$Root) {
   $relative = $Path.Substring($repo.Length + 1) -replace '\\', '/'
   if ($repo -eq $Root -and $relative -match '^(?:agents|skills|docs|policy|scripts|\.claude)/') { return $false }
   return Test-TestPath $relative
+}
+
+# True when the documenter may write this path.
+function Test-DocumenterPath([string]$Path, [string]$Root) {
+  if (-not $Path.StartsWith($Root + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+  $relative = $Path.Substring($Root.Length + 1) -replace '\\', '/'
+  return $relative -eq 'README.md' -or $relative -match '^docs/' -or $relative -match '^agents/documenter/'
 }
 
 # Full path with forward slashes, without . and .. parts.
@@ -148,14 +156,17 @@ try {
   $writes = $tool -eq 'Write' -or $tool -eq 'Edit'
 
   # This also holds outside the workspace, where the target repository may be.
-  if ($writes -and $agentType -match '^(reviewer|tester)$') {
+  if ($writes -and $agentType -match '^(reviewer|tester|documenter)$') {
     $ownFolder = Join-Path $root "agents\$agentType\"
     if (-not $path.StartsWith($ownFolder, [System.StringComparison]::OrdinalIgnoreCase)) {
       if ($agentType -eq 'reviewer') {
         Write-Decision 'deny' 'the reviewer writes only in agents/reviewer/. Report the finding instead of fixing it.'
       }
-      if (-not (Test-TesterPath $path $root)) {
+      if ($agentType -eq 'tester' -and -not (Test-TesterPath $path $root)) {
         Write-Decision 'deny' 'the tester writes only tests and agents/tester/. Report the problem in your result instead of fixing it.'
+      }
+      if ($agentType -eq 'documenter' -and -not (Test-DocumenterPath $path $root)) {
+        Write-Decision 'deny' 'the documenter writes only README.md, docs/ and agents/documenter/. Report the problem in your result instead of changing other files.'
       }
     }
   }

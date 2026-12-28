@@ -1,0 +1,15 @@
+# Workspace mode toggle.
+# default and each role is gated or yolo.
+# Missing file or missing role means gated.
+# Only the human changes these values.
+# YOLO never commits or pushes.
+
+default: yolo
+roles:
+  coordinator: yolo
+  architect: yolo
+  developer: yolo
+  security: yolo
+  tester: yolo
+  reviewer: yolo
+  documenter: yolo

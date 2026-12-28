@@ -4,6 +4,8 @@ Claude Code enforces part of this protocol. See `docs/specifications/ENFORCEMENT
 
 Consequential actions wait for the human. Agents cannot approve their own protected identity or permission changes.
 
+When a role is `yolo` in `policy/WORKSPACE_MODE.yaml`, that role skips step confirmation and continues plan, build, test and review. Git commit and git push still wait for the human. See `docs/specifications/YOLO_MODE.md`.
+
 ## What is consequential
 
 - Product decisions that change scope or commitments

@@ -78,7 +78,7 @@ Product owners get a gate before execution.
 - An owner is confirmed before activation.
 - Product, security, privacy, identity and architecture decisions wait for a human.
 
-The cost for product owners is that this protocol does not silently "just do it". Throughput depends on confirmation and approval. That is the point: scope and consequential decisions stay visible.
+The cost for product owners is that gated mode does not silently "just do it". Throughput depends on confirmation and approval. That is the point: scope and consequential decisions stay visible. YOLO mode can be switched on per role when the team wants a story planned, built, tested and reviewed without those waits. Commit and push still wait for a human.
 
 ### Other stakeholders
 
