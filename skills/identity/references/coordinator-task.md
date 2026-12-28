@@ -48,6 +48,7 @@ Use this flow when findings are complete and the human asks to implement somethi
 ## Key Rules
 
 - **Read the specialist's SOUL.md** before assigning — understand their domain and constraints
+- **Keep reviews independent** — the reviewer did none of the reviewed work, including its design
 - **Check parent items** — context is often in the parent work item, tasks file or document, not the leaf
 - **Never use agent names in external-facing content** — other stakeholders read your outputs
   (work items, reports, documents, wiki pages). Use professional, impersonal language.

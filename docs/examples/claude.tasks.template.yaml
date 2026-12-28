@@ -7,7 +7,8 @@ apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 
 metadata:
-  id: example-request
+  # YYYY-MM-DD-<topic>, unique per request. Mailbox ids are <this id>-<task id>.
+  id: 2026-01-31-example-request
   name: Example request
   status: planned
   language: en
@@ -55,6 +56,8 @@ tasks:
     status: planned
     depends_on: [T002]
     suggested_agent: security
+    # Tasks this review judges. The reviewer owns none of them.
+    reviews: [T001, T002]
     objective: Check secrets, auth and consequential decisions.
     acceptance_criteria:
       - Findings are reported.

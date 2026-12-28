@@ -148,7 +148,8 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Convert the story into `claude.tasks.yaml` before execution.
 - Confirm the agent before the work starts.
 - Keep secrets out of identity, memory, logs, mailbox, tasks and skill files.
-- Treat `SOUL.md` and prompts as intent, not as security controls.
+- Treat `SOUL.md` and prompts as intent, not as security controls. The hook and permission rules in `.claude/` enforce part of the protocol.
+- Give a review to an agent that did none of the reviewed work.
 - Share another agent's private memory only through an explicit, scoped publication.
 - Coordinators delegate through inbox and outbox. Specialists stay in their own domain.
 - Remove a task from the tasks file once it is done.
@@ -172,6 +173,7 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Tools and peers: `docs/specifications/TOOLS_AND_PEERS.md`
 - Approval: `docs/specifications/APPROVAL_PROTOCOL.md`
 - Conformance: `docs/specifications/CONFORMANCE.md`
+- Enforcement: `docs/specifications/ENFORCEMENT.md`
 - Skill refresh: `scripts/sync-claude-skills.ps1`
 - Conformance check: `scripts/check-conformance.ps1`
 - Stack scan: `scripts/sync-stack-skills.ps1`

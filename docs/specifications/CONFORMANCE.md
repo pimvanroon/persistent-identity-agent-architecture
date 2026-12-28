@@ -1,8 +1,8 @@
 # Conformance review
 
-A reviewer can check protocol compliance without a hosted test platform. Run `scripts/check-conformance.ps1` for the file, envelope, pending-approval and secret checks. The script reports pass or fail and does not change identity files. Record findings in the reviewer's `LOG/` or in a coordinator outbox report.
+A reviewer can check protocol compliance without a hosted test platform. Run `scripts/check-conformance.ps1` for the file, mailbox, task id, review, pending-approval and secret checks. It reads the real mailbox files, not only the examples. The script reports pass or fail and does not change identity files. Record findings in the reviewer's `LOG/` or in a coordinator outbox report.
 
-This checklist was filled from the live protocol run on 2026-12-27.
+This checklist was filled from the live protocol run on 2026-12-27. Open boxes are rules added on 2026-12-28 that no live run has tested yet. Mailbox files created before 2026-12-29 predate the task id and review rules.
 
 ## Identity folder
 
@@ -42,9 +42,12 @@ For each `agents/[name]/`:
 - [x] Processed inbox items moved to `inbox/processed/YYYY-MM-DD/`
 - [x] Coordinator read specialist `SOUL.md` before assignment
 - [x] Repeated task ids were treated as the same work
+- [ ] Task ids are `<request id>-<task id>` and unique
+- [ ] Every review was done by an agent that did none of the reviewed tasks
 
 ## Governance
 
+- [ ] `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
 - [x] `SOUL.md` was not treated as a security control
 - [x] Consequential actions have a pending or completed human approval record
 - [x] Agents did not approve their own protected identity or permission changes
@@ -61,4 +64,4 @@ For each `agents/[name]/`:
 - Pass: every applicable box is checked
 - Fail: list the missing file or broken rule and the owning agent
 
-Live run result: Pass. Coordinator and architect completed one mailbox cycle. The human approved rejection of database memory. `scripts/check-conformance.ps1` reported Pass.
+Live run result on 2026-12-27, before the open boxes were added: Pass. Coordinator and architect completed one mailbox cycle. The human approved rejection of database memory. `scripts/check-conformance.ps1` reported Pass.

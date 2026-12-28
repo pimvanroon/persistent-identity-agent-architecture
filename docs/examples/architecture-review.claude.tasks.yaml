@@ -5,7 +5,7 @@ apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 
 metadata:
-  id: architecture-review
+  id: 2026-12-26-architecture-review
   name: Architecture review of database memory
   status: done
   language: en

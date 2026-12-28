@@ -8,6 +8,8 @@ Agents exchange work through `inbox/` and `outbox/`.
 - Processed items move to `inbox/processed/YYYY-MM-DD/`.
 - Outbox is the default deliverable location.
 - Structured messages use `skills/identity/references/mailbox-envelope.md`.
+- A task id is `<request id>-<task id>`, such as `2026-12-29-add-export-T001`. It is never reused.
+- A review names the tasks it judges and goes to an agent that did none of them.
 
 Coordinator delegation:
 

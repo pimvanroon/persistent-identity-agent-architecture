@@ -10,7 +10,7 @@ The protocol backlog lives in `docs/backlog/protocol.tasks.yaml`. Intake must no
 apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan
 metadata:
-  id: request-id
+  id: 2026-12-29-short-topic
   name: Short request name
   status: planned
 source:
@@ -35,6 +35,15 @@ tasks:
     objective: What done means
     acceptance_criteria:
       - Observable result
+  - id: T002
+    title: Review the change
+    status: planned
+    depends_on: [T001]
+    suggested_agent: architect
+    reviews: [T001]
+    objective: What the review checks
+    acceptance_criteria:
+      - Observable result
 ```
 
 ## Status values
@@ -53,6 +62,8 @@ tasks:
 - The protocol backlog stays in `docs/backlog/protocol.tasks.yaml`.
 - Execution updates task status in the tasks file that owns the work.
 - Each task names a `suggested_agent`.
+- `metadata.id` is `YYYY-MM-DD-<topic>` and unique per request. Task ids such as `T001` are local to the file. In a mailbox the id is `<metadata.id>-<task id>`.
+- A review task lists the judged tasks in `reviews`. Its `suggested_agent` owns none of them.
 - Dependencies decide order.
 - Pictures are summarized in `source.pictures`. Each picture stores `file`, `description` and `open_questions`. They are not hidden instructions.
 - Secrets never belong in the tasks file.

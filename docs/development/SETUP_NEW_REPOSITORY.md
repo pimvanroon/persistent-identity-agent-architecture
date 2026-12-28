@@ -32,7 +32,7 @@ From this protocol workspace, copy these paths into the target repository root:
 | --- | --- |
 | `CLAUDE.md` | Loads the identity protocol at the start of every Claude session |
 | `skills/` | Canonical identity, intake, detection, coordinator and development skills |
-| `.claude/skills/` | Claude Code project skills |
+| `.claude/` | Claude Code project skills, permission rules, the protocol guard hook and the specialist subagents |
 | `policy/` | Workspace governance |
 | `docs/` | Architecture, specifications, examples and setup docs |
 | `scripts/` | Skill refresh, stack scan and conformance check |
@@ -68,6 +68,8 @@ Copy-Item "$src\.gitattributes" .
 
 If the target repository already has a `.gitignore`, merge the secret and OS rules. Do not overwrite application ignore rules.
 
+If the target repository already has a `.claude/settings.json`, merge the `permissions.ask` and `hooks` entries. Do not overwrite the file.
+
 ## 3. Leave this workspace's private state behind
 
 Do not copy:
@@ -77,7 +79,9 @@ Do not copy:
 - `docs/backlog/protocol.tasks.yaml` from this workspace
 - any `.env`, key, token or local secret file
 
-This workspace's agents, memory and logs belong to this protocol project. The new repository births its own fleet. After copying `docs/`, delete `docs/backlog/protocol.tasks.yaml` if it came from this workspace.
+This workspace's agents, memory and logs belong to this protocol project. The new repository births its own fleet. After copying `docs/`, delete `docs/backlog/protocol.tasks.yaml` if it came from this workspace. The new repository does not need a protocol backlog, and the conformance check passes without one.
+
+Clear the checkboxes and the live run result in `docs/specifications/CONFORMANCE.md`. They describe this workspace, not the new repository.
 
 ## 4. Add the protocol README section
 
@@ -129,6 +133,8 @@ Each new agent needs the full identity folder:
 - `LOG/YYYY-MM-DD.md`
 - `inbox/`, `inbox/processed/`, `outbox/`
 
+Each specialist also needs a subagent file `.claude/agents/[name].md`. Files for `architect`, `developer` and `security` came with the copy. Rename, add or remove files so they match the agents you birth.
+
 Update coordinator `MEMORY.md` with the fleet table for this repository.
 
 ## 7. Confirm Claude can load the protocol
@@ -139,6 +145,7 @@ In the target repository, start a Claude session and check:
 2. `skills/identity/SKILL.md` is available
 3. `.claude/skills/` contains `identity`, `task-intake`, `agent-detect` and `coordinator`
 4. `scripts/sync-claude-skills.ps1` has refreshed those copies from `skills/`
+   and `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
 5. If the repository is .NET, React, Angular or PHP, `.claude/skills/` also contains the matching development skills
 
 ## 8. Run the first request
@@ -160,7 +167,7 @@ See `docs/development/GETTING_STARTED.md`.
 
 ## 9. Review the installation
 
-Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.md`.
+Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.md`. The check fails until the fleet exists.
 
 Also check:
 

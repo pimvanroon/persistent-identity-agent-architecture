@@ -1,6 +1,6 @@
 # Approval
 
-- **id**: task-2026-12-26-architecture-review
+- **id**: 2026-12-26-architecture-review-T001
 - **requested-action**: Reject storing agent memory in a database
 - **requester**: coordinator
 - **risk**: Changes the source of truth for persistent memory

@@ -1,8 +1,9 @@
 # Task
 
-- **id**: task-2026-12-26-architecture-review
+- **id**: 2026-12-26-architecture-review-T001
 - **from**: coordinator
 - **to**: architect
+- **kind**: work
 - **status**: pending
 - **approval**: not-required
 - **created**: 2026-12-26

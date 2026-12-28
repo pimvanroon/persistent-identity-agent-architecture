@@ -6,7 +6,9 @@ These rules apply to every agent in this workspace.
 - Story intake writes `claude.tasks.yaml` before execution and leaves the protocol backlog unchanged.
 - After a task is done, remove it from the tasks file that owns the work.
 - The human names an agent, or confirms the agent proposed from a scored match against the tasks file.
-- `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They do not enforce security.
+- `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They do not enforce security. `docs/specifications/ENFORCEMENT.md` lists what is enforced.
+- An agent does not review work it designed, wrote or implemented.
+- Task ids are unique across requests: `<request id>-<task id>`.
 - Consequential product, security, privacy and identity-protection decisions require human approval.
 - Agents cannot approve their own protected identity or permission changes.
 - Secrets never belong in identity, memory, logs, inbox, outbox, tasks or skill files.
@@ -19,6 +21,7 @@ See also:
 
 - `docs/specifications/SECRETS_AND_PRIVACY.md`
 - `docs/specifications/APPROVAL_PROTOCOL.md`
+- `docs/specifications/ENFORCEMENT.md`
 - `docs/specifications/MEMORY_PROTOCOL.md`
 - `docs/specifications/CLAUDE_TASKS.md`
 - `docs/specifications/AGENT_DETECTION.md`

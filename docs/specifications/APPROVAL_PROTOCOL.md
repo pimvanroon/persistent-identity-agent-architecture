@@ -1,5 +1,7 @@
 # Approval protocol
 
+Claude Code enforces part of this protocol. See `docs/specifications/ENFORCEMENT.md`.
+
 Consequential actions wait for the human. Agents cannot approve their own protected identity or permission changes.
 
 ## What is consequential
@@ -21,7 +23,7 @@ Write an approval record in the coordinator outbox or the active agent's `LOG/`:
 ```markdown
 # Approval
 
-- **id**: [task id]
+- **id**: [full mailbox task id]
 - **requested-action**: [...]
 - **requester**: [agent]
 - **risk**: [...]

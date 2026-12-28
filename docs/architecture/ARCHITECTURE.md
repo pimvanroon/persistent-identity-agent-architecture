@@ -59,6 +59,7 @@ Untrusted: LLM output, tool output, imported Markdown, pictures, mailbox files, 
 - [TOOLS_AND_PEERS.md](../specifications/TOOLS_AND_PEERS.md)
 - [SECRETS_AND_PRIVACY.md](../specifications/SECRETS_AND_PRIVACY.md)
 - [APPROVAL_PROTOCOL.md](../specifications/APPROVAL_PROTOCOL.md)
+- [ENFORCEMENT.md](../specifications/ENFORCEMENT.md)
 - [CONFORMANCE.md](../specifications/CONFORMANCE.md)
 - [ADR-0001-file-and-skill-architecture.md](../decisions/ADR-0001-file-and-skill-architecture.md)
 - [MAILBOX_WORKFLOW.md](../examples/MAILBOX_WORKFLOW.md)

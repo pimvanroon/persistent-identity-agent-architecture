@@ -65,7 +65,7 @@ Lead developers get a reviewable operating model.
 - Protected identity changes need human approval.
 - A suspended or retired identity keeps its files for audit.
 
-The cost for lead developers is enforcement by review. Markdown describes intent. It does not stop a careless change. The team still needs pull requests, review and conformance checks.
+The cost for lead developers is enforcement by review. Markdown describes intent. The hook and permission rules stop some careless changes, not all. The team still needs pull requests, review and conformance checks.
 
 ### Product owners
 
@@ -105,7 +105,7 @@ The cost is that the trail is only as good as the files people actually write. G
 ## Cons
 
 - **Discipline is required.** If logs, memory or tasks files are not updated, continuity fails.
-- **Markdown does not enforce policy.** `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They are not security controls.
+- **Markdown does not enforce policy.** `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They are not security controls. A Claude Code hook and permission rules cover part of the protocol, not all of it.
 - **Human gates slow throughput.** Confirmation and approval are required on purpose.
 - **Delivery is at-least-once.** A mailbox task may be read more than once. Exactly-once processing is not claimed.
 - **Not a hosted platform.** Multi-tenant scale, automatic orchestration and central policy servers are out of scope.
@@ -141,7 +141,7 @@ Choose this workspace when the team wants a local, reviewable, git-backed protoc
 | Private memory leaks | Share only through an explicit, scoped publication. |
 | Files drift from the protocol | Run the conformance check and review identity folders, mailbox files and approval records. |
 
-None of these controls is automatic. They work when the team follows them.
+Some of these controls run automatically in Claude Code. `docs/specifications/ENFORCEMENT.md` lists which ones and what they miss. The rest work when the team follows them.
 
 ## When adoption makes sense
 

@@ -3,8 +3,8 @@
   Check protocol files without changing them.
 
 .DESCRIPTION
-  Verifies required identity files, mailbox envelope fields, and secret-like
-  strings. Prints findings and exits 0 on pass, 1 on failure.
+  Verifies required identity files, every real mailbox file, task ids, review
+  independence, the example files, and secret-like strings. Prints findings and exits 0 on pass, 1 on failure.
 #>
 [CmdletBinding()]
 param()
@@ -13,6 +13,8 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $failures = New-Object System.Collections.Generic.List[string]
 $notes = New-Object System.Collections.Generic.List[string]
+
+. (Join-Path $PSScriptRoot 'protocol-rules.ps1')
 
 function Add-Failure([string]$Message) { $failures.Add($Message) }
 function Add-Note([string]$Message) { $notes.Add($Message) }
@@ -45,54 +47,71 @@ if (-not (Test-Path $agentsRoot)) {
   }
 }
 
-$exampleRoot = Join-Path $repoRoot 'docs\examples'
+# Real mailbox files, including processed ones.
+$allMail = @(Get-AllMail $repoRoot)
+$legacy = 0
+foreach ($mail in $allMail) {
+  $strict = [string]$mail.Fields['created'] -ge $script:StrictFrom
+  if (-not $strict) { $legacy++ }
+  foreach ($problem in @(Test-Mail $mail $allMail $strict)) {
+    Add-Failure "$($mail.Path): $problem"
+  }
+  if ($mail.Fields['decision'] -eq 'pending') { Add-Note "$($mail.Path) has a pending human decision" }
+}
+if ($legacy -gt 0) {
+  Add-Note "$legacy mailbox files predate $($script:StrictFrom): task id and review rules not applied"
+}
+
+$exampleRoot = Join-Path $repoRoot 'docs/examples'
 Get-ChildItem -Path $exampleRoot -Filter '*.md' -ErrorAction SilentlyContinue |
   Where-Object { $_.Name -match 'task|result|report' } |
   ForEach-Object {
-    $text = Get-Content -Path $_.FullName -Raw
+    $fields = Read-Envelope (Read-ProtocolText $_.FullName)
     foreach ($field in @('id','from','to','status','created')) {
-      if ($text -notmatch "(?m)\*\*$field\*\*") {
-        Add-Failure "$($_.Name) missing envelope field $field"
-      }
+      if (-not $fields[$field]) { Add-Failure "$($_.Name) missing envelope field $field" }
     }
   }
 
 Get-ChildItem -Path $exampleRoot -Filter '*approval*.md' -ErrorAction SilentlyContinue |
   ForEach-Object {
-    $text = Get-Content -Path $_.FullName -Raw
-    if ($text -notmatch '(?m)\*\*id\*\*') { Add-Failure "$($_.Name) missing approval id" }
-    if ($text -notmatch '(?m)\*\*decision\*\*') { Add-Failure "$($_.Name) missing approval decision" }
-    if ($text -match '(?m)\*\*decision\*\*:\s*pending') {
-      Add-Note "$($_.Name) has a pending human decision"
-    }
+    $fields = Read-Envelope (Read-ProtocolText $_.FullName)
+    if (-not $fields['id']) { Add-Failure "$($_.Name) missing approval id" }
+    if (-not $fields['decision']) { Add-Failure "$($_.Name) missing approval decision" }
+    if ($fields['decision'] -eq 'pending') { Add-Note "$($_.Name) has a pending human decision" }
   }
 
-$secretPattern = '(?i)(api[_-]?key|password|secret|token|connectionstring)\s*[:=]\s*[''"][^''"]{8,}[''"]|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}'
-$scanRoots = @('agents','skills','docs','policy','scripts')
-foreach ($relative in $scanRoots) {
+# Secrets: protocol folders plus Markdown and YAML in the repository root.
+$scanFiles = @(Get-ChildItem -Path $repoRoot -File | Where-Object { $_.Extension -match '^\.(md|ya?ml)$' })
+foreach ($relative in @('agents','skills','docs','policy','scripts','.claude')) {
   $root = Join-Path $repoRoot $relative
   if (-not (Test-Path $root)) { continue }
-  Get-ChildItem -Path $root -Recurse -File -Include *.md,*.yaml,*.yml,*.ps1 |
-    Where-Object { $_.FullName -notmatch '\\_templates\\' } |
-    ForEach-Object {
-      $text = Get-Content -Path $_.FullName -Raw -ErrorAction SilentlyContinue
-      if ($text -and $text -match $secretPattern) {
-        Add-Failure "Possible secret in $($_.FullName.Substring($repoRoot.Length + 1))"
-      }
-    }
+  $scanFiles += @(Get-ChildItem -Path $root -Recurse -File |
+    Where-Object { $_.Extension -match '^\.(md|ya?ml|ps1|json)$' })
+}
+foreach ($file in $scanFiles) {
+  if (Test-SecretText (Read-ProtocolText $file.FullName)) {
+    Add-Failure "Possible secret in $($file.FullName.Substring($repoRoot.Length + 1))"
+  }
 }
 
 $requiredDocs = @(
   'CLAUDE.md',
   'claude.tasks.yaml',
-  'docs\backlog\protocol.tasks.yaml',
   'skills\identity\SKILL.md',
-  'docs\specifications\CONFORMANCE.md'
+  'docs\specifications\CONFORMANCE.md',
+  'scripts\protocol-rules.ps1',
+  '.claude\settings.json',
+  '.claude\hooks\protocol-guard.ps1'
 )
 foreach ($relative in $requiredDocs) {
   if (-not (Test-Path (Join-Path $repoRoot $relative))) {
     Add-Failure "Missing $relative"
   }
+}
+
+# A repository that only installs the protocol has no protocol backlog.
+if (-not (Test-Path (Join-Path $repoRoot 'docs\backlog\protocol.tasks.yaml'))) {
+  Add-Note 'No protocol backlog (optional)'
 }
 
 Write-Host 'Conformance check'

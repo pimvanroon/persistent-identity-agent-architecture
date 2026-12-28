@@ -1,6 +1,6 @@
 # Result
 
-- **id**: task-2026-12-26-architecture-review
+- **id**: 2026-12-26-architecture-review-T001
 - **from**: architect
 - **to**: coordinator
 - **status**: needs-approval
