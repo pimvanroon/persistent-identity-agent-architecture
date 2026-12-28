@@ -9,9 +9,11 @@ Filename: `YYYY-MM-DD-<snake-case-topic>.md`
 ```markdown
 # Task
 
-- **id**: [stable task id]
+- **id**: [request id]-[task id], such as 2026-12-29-add-export-T001
 - **from**: [human or agent name]
 - **to**: [agent name]
+- **kind**: work | review
+- **reviews**: [reviewed task ids, comma separated; only when kind is review]
 - **status**: pending
 - **approval**: not-required | pending | approved | rejected
 - **created**: YYYY-MM-DD
@@ -48,6 +50,18 @@ Filename: `YYYY-MM-DD-<snake-case-topic>.md`
 ## Open questions
 - [If any]
 ```
+
+## Task ids
+
+- The request id is `metadata.id` in the tasks file: `YYYY-MM-DD-<topic>`, unique per request.
+- The mailbox id is that request id plus the task id. A bare `T001` returns in every request and is not valid.
+- A result repeats the full id of its task. A coordinator report to the human may use the request id.
+- Protocol backlog work uses `YYYY-MM-DD-<topic>` for the day it is assigned, plus the backlog task id.
+
+## Independent review
+
+- `reviews` names every task whose work is judged, including the design or wording that another agent implemented.
+- The reviewer did none of those tasks. If every specialist took part, the human reviews.
 
 ## Delivery notes
 

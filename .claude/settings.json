@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/agents/*/SOUL.md)",
+      "Edit(/agents/*/PRINCIPLES.md)",
+      "Edit(/agents/*/RESPONSIBILITIES.md)",
+      "Edit(/agents/*/BOUNDARIES.md)",
+      "Edit(/agents/*/PULSE.md)",
+      "Edit(/policy/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/scripts/protocol-rules.ps1)",
+      "Edit(/scripts/check-conformance.ps1)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "PowerShell(git push *)",
+      "PowerShell(git push)",
+      "PowerShell(git reset --hard *)",
+      "PowerShell(git clean *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Write|Edit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/protocol-guard.ps1"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

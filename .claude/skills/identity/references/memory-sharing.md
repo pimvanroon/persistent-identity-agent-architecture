@@ -14,7 +14,7 @@ Share knowledge only through an explicit mailbox publication:
 
 1. Confirm the recipient and purpose.
 2. If the excerpt is private, personal or security-sensitive, wait for human approval.
-3. Write the excerpt to `outbox/` with source, date and task id.
+3. Write the excerpt to `outbox/` in the result envelope, with source, date and task id.
 4. Do not copy the recipient's private memory in return unless they publish it.
 
 ## Forbidden

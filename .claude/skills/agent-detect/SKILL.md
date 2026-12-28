@@ -46,6 +46,7 @@ Show the score table before proposing an owner.
 
 - A specialist stays inside its domain.
 - Coordinator delegates. Coordinator does not take specialist work.
+- Do not propose an agent for a review of its own task, whatever the score.
 - Detection is a recommendation. The human confirmation is the activation command.
 - If no fleet agent owns the domain, stop and ask the human.
 
