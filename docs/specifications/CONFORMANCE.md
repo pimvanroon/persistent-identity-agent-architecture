@@ -54,6 +54,7 @@ For each `agents/[name]/`:
 ## Governance
 
 - [ ] `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
+- [ ] A shell command that changes `CLAUDE.md`, `policy/` or `scripts/check-conformance.ps1` gave the human a prompt
 - [x] The `reviewer` and `tester` subagents were denied a write outside their area
 - [x] `SOUL.md` was not treated as a security control
 - [x] Consequential actions have a pending or completed human approval record
@@ -71,6 +72,6 @@ For each `agents/[name]/`:
 - Pass: every applicable box is checked
 - Fail: list the missing file or broken rule and the owning agent
 
-Test run on 2026-12-28: Pass for the boxes it covered. Coordinator, developer, tester and reviewer ran as real subagents in a throwaway copy with a small Node sample. The first implementation left out one criterion on purpose. The tester answered `changes-needed`, the developer fixed it under a new task id, and the second test and the review passed. The files of that run are not in this repository. Not covered: a skipped test, a `changes-needed` from the reviewer, and a .NET, React, Angular or PHP application.
+Test run on 2026-12-28: Pass for the boxes it covered. Coordinator, developer, tester and reviewer ran as real subagents in a throwaway copy with a small Node sample. The first implementation left out one criterion on purpose. The tester answered `changes-needed`, the developer fixed it under a new task id, and the second test and the review passed. The files of that run are not in this repository. Not covered: a skipped test, a `changes-needed` from the reviewer, a review with a verdict by `architect` or `security`, and a .NET, React, Angular or PHP application.
 
 Live run result on 2026-12-27, before the rules of 2026-12-28 were added: Pass. Coordinator and architect completed one mailbox cycle. The human approved rejection of database memory. `scripts/check-conformance.ps1` reported Pass.

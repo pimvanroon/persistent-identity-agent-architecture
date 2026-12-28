@@ -23,7 +23,7 @@ Identity is independent of model, provider, runtime and session. Any agent runti
 
 ## Revision
 
-Git history is the revision log. Do not silently rewrite protected identity files. Record the reason in `LOG/` and wait for human approval before changing `PRINCIPLES.md`, `RESPONSIBILITIES.md`, `BOUNDARIES.md` or core `SOUL.md` constraints.
+Git history is the revision log. Do not silently rewrite protected identity files. Record the reason in `LOG/` and wait for human approval before changing `PRINCIPLES.md`, `RESPONSIBILITIES.md`, `BOUNDARIES.md`, `PULSE.md` or core `SOUL.md` constraints.
 
 ## Import
 

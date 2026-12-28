@@ -25,6 +25,7 @@
 According to the Claude Code documentation, read on 2026-12-28, a prompt from a `permissions.ask` rule or from the guard goes to the human, also in auto mode. The auto mode classifier does not answer it. A run without anyone to ask, such as `claude -p`, denies the call.
 
 - Agents read identity files with the Read tool, because a shell command that names them asks each time.
+- A less common read of the other protected files can ask without need, such as copying `CLAUDE.md` to another folder.
 - Claude cannot see the prompt or who answered it. Only the human can confirm that it appeared.
 - One approval covers the whole command. A script that copies many files gives one prompt, which names the command and not each protected file. Read the command, and check the result with `git diff`.
 - Approval of a prompt is not an approval record. Consequential changes still need one in `LOG/` or an outbox.
@@ -41,7 +42,6 @@ A session that is not a specialist subagent belongs to the first agent whose mem
 - The reviewer and tester limits in a session that only activates the identity. They apply to the subagents, and to a session started with `claude --agent reviewer`.
 - Test folders are recognized by name, such as `tests/`, `__tests__/`, `Shop.Tests/` or `cart.test.ts`. Product code in a folder with such a name is not protected. Test runner configuration outside such a folder is.
 - The order of the flow. The guard does not check that a test or review took place, or that `reviews` names every task.
-
 - A broad search over `agents/` that returns lines from private memory.
 - An edit of an existing mailbox file. Only the conformance check validates the result.
 - Secrets without a recognizable key or format.
@@ -50,5 +50,7 @@ A session that is not a specialist subagent belongs to the first agent whose mem
 - A computer without `powershell.exe`. The guard does not run there. The permission rules still do.
 
 ## Turning it on
+
+The guard has its own list of protected files. When you add an `Edit` rule to `permissions.ask`, add the file to the guard too. Otherwise a shell command can still change it without a prompt.
 
 Claude Code reads `.claude/settings.json` at the start of a session. Start a new session after a change, and check with `/hooks` and `/permissions`.

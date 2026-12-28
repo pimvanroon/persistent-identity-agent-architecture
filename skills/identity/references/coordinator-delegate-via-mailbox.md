@@ -15,7 +15,8 @@ When delegating a task to a specialist agent:
 For a review, name the judged tasks in `reviews` and always start a new subagent, so the
 reviewer does not share the author's context. Reviews go to `reviewer`. A security review goes
 to `security` and an architecture review may go to `architect`, when that agent did none of the
-reviewed tasks. If nobody qualifies, ask the human to review.
+reviewed tasks. Their completed reviews carry a `verdict` too. If nobody qualifies, ask the human
+to review.
 
 ## Build, test, review
 

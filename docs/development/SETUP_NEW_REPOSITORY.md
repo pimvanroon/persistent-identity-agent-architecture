@@ -150,8 +150,8 @@ In the target repository, start a Claude session and check:
 2. `skills/identity/SKILL.md` is available
 3. `.claude/skills/` contains `identity`, `task-intake`, `agent-detect` and `coordinator`
 4. `scripts/sync-claude-skills.ps1` has refreshed those copies from `skills/`
-   and `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
-5. If the repository is .NET, React, Angular or PHP, `.claude/skills/` also contains the matching development skills
+5. `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
+6. If the repository is .NET, React, Angular or PHP, `.claude/skills/` also contains the matching development skills
 
 ## 8. Run the first request
 
