@@ -31,5 +31,8 @@ Project files do not name a GitHub owner or remote. → `LOG/2026-12-27.md`, "re
 ### On mayfly explanation
 Human-facing docs carry the identity-agent-skill mayfly explanation. The identity skill and philosophy files already had it and stayed unchanged. → `LOG/2026-12-28.md`, "T003 collect mayfly docs review"
 
+### On testing and review
+Application work goes from Developer to Tester to Reviewer until the last verdict is `pass`. → `LOG/2026-12-28.md`, "add tester and reviewer"
+
 ## Open Questions
-- Which additional specialists, if any, should be born after the core four are stable?
+- None.

@@ -47,6 +47,9 @@ Show the score table before proposing an owner.
 - A specialist stays inside its domain.
 - Coordinator delegates. Coordinator does not take specialist work.
 - Do not propose an agent for a review of its own task, whatever the score.
+- Propose `reviewer` for a review task, `security` when it judges security, and `architect` when it judges architecture.
+- Propose `tester` for writing or running tests against the acceptance criteria.
+- `reviewer` only takes tasks that have `reviews`.
 - Detection is a recommendation. The human confirmation is the activation command.
 - If no fleet agent owns the domain, stop and ask the human.
 

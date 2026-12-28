@@ -41,7 +41,10 @@ Use this flow when findings are complete and the human asks to implement somethi
    - Does the work in their domain
    - Posts result to their outbox
 
-4. **Coordinator reads outbox**, synthesizes, updates task status, removes each completed task from the tasks file that owns the work, and reports to human or takes follow-up action
+4. **Testing and review follow** for application work: `developer`, then `tester`, then
+   `reviewer`. See "Build, test, review" in `coordinator-delegate-via-mailbox.md`
+
+5. **Coordinator reads outbox**, synthesizes, updates task status, removes each completed task from the tasks file that owns the work, and reports to human or takes follow-up action
 
 ---
 
@@ -49,6 +52,7 @@ Use this flow when findings are complete and the human asks to implement somethi
 
 - **Read the specialist's SOUL.md** before assigning — understand their domain and constraints
 - **Keep reviews independent** — the reviewer did none of the reviewed work, including its design
+- **Follow the verdict** — `changes-needed` means new tasks with new ids, not a closed request
 - **Check parent items** — context is often in the parent work item, tasks file or document, not the leaf
 - **Never use agent names in external-facing content** — other stakeholders read your outputs
   (work items, reports, documents, wiki pages). Use professional, impersonal language.

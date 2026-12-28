@@ -80,6 +80,43 @@ function Get-MailLocation([string]$RelativePath) {
   return $null
 }
 
+# True for a path, relative to its repository root, that holds tests in a .NET,
+# React, Angular or PHP repository. Test runner configuration does not count.
+function Test-TestPath([string]$RelativePath) {
+  $path = $RelativePath -replace '\\', '/'
+  if ($path -match '(?i)(?:^|/)(?:node_modules|vendor|bin|obj|\.git|\.github)/') { return $false }
+  $folder = '(?:__tests__|__mocks__|spec|e2e|cypress|(?:[\w.-]+\.)?(?:Unit|Integration|Functional|Architecture|Acceptance|EndToEnd|E2E)?Tests?)'
+  return $path -match "(?i)(?:^|/)$folder/" -or $path -match '(?i)[^/]\.(?:test|spec)\.[cm]?[jt]sx?$'
+}
+
+# Returns '' when the reviewer may run this shell command, otherwise the reason.
+# Allowed: one read-only git command, or filing its own inbox task.
+function Test-ReviewerCommand([string]$Command, [string]$Root) {
+  $text = $Command.Trim()
+  if ($text -match '[\r\n;&|<>$`(){}]') {
+    return 'use one plain command, without chaining, redirection, variables or substitution'
+  }
+
+  if ($text -cmatch '^git(?: --no-pager)?(?: -C (?:"[^"]+"|''[^'']+''|[^\s"''-]\S*))?(?: --no-pager)? (?:diff|log|show|status|ls-files|rev-parse)(?: |$)') {
+    # Quotes and escapes disappear in the shell, so options are checked without them.
+    $bare = $text -replace '["''\\\u2018-\u201F]', ''
+    if ($bare -match '(?:^|\s)--(?:ou|ext|textc)') { return 'this git option can write a file or start a program' }
+    return ''
+  }
+
+  $path = ($text -replace '\\', '/') -replace '["'']', ''
+  $prefix = [regex]::Escape(($Root -replace '\\', '/').TrimEnd('/') + '/')
+  $inbox = "(?:\./|$prefix)?agents/reviewer/inbox/"
+  $day = $inbox + 'processed/\d{4}-\d{2}-\d{2}'
+  $task = '[A-Za-z0-9][A-Za-z0-9._-]*\.md'
+  if ($path -match "(?i)^mkdir (?:-p )?$day/?$" -or
+      $path -match "(?i)^New-Item (?:-ItemType Directory |-Force |-Path )*$day/?(?: -ItemType Directory| -Force)*$" -or
+      $path -match "(?i)^(?:git mv|mv|Move-Item)(?: -Path| -LiteralPath)? $inbox$task(?: -Destination)? $day/(?:$task)?$") {
+    return ''
+  }
+  return 'only git diff, log, show, status, ls-files and rev-parse are allowed, plus moving your own inbox task to processed'
+}
+
 # Every mailbox file in the workspace, with its parsed envelope.
 function Get-AllMail([string]$RepoRoot) {
   $agentsRoot = Join-Path $RepoRoot 'agents'
@@ -157,6 +194,18 @@ function Test-Mail($Mail, $AllMail, [bool]$Strict) {
       })
       if ($decided.Count -eq 0) { "completed while approval is $($task[0].Fields['approval'])" }
     }
+
+    # A verdict belongs to a finished test or review, not to one that stopped early.
+    if ($Strict) {
+      $judges = $Mail.Agent -match '^(tester|reviewer)$' -or ($task.Count -gt 0 -and $task[0].Fields['kind'] -eq 'review')
+      if ($f['status'] -eq 'completed') {
+        if ($judges -and $f['verdict'] -notmatch '^(pass|changes-needed)$') {
+          "a completed test or review result needs verdict pass or changes-needed"
+        }
+      } elseif ($f['verdict']) {
+        "verdict is only for a completed result, and status is $($f['status'])"
+      }
+    }
   }
 
   if (-not $Strict) { return }
@@ -170,6 +219,8 @@ function Test-Mail($Mail, $AllMail, [bool]$Strict) {
 
   if ($f['kind'] -notmatch '^(work|review)$') {
     "kind must be work or review"
+  } elseif ($Mail.Agent -eq 'reviewer' -and $f['kind'] -ne 'review') {
+    "reviewer only takes tasks with kind review"
   } elseif ($f['kind'] -eq 'review') {
     $reviewed = @("$($f['reviews'])" -split '[,\s]+' | Where-Object { $_ })
     if ($reviewed.Count -eq 0) { "a review must name every reviewed task id in reviews" }

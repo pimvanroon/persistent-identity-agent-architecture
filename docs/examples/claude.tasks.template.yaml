@@ -51,13 +51,36 @@ tasks:
       - The change matches the story.
       - Relevant tests or checks pass.
 
+  # Optional for a small change. When you leave it out, write why in source.notes.
   - id: T003
-    title: Review security and approvals
+    title: Test the change
     status: planned
     depends_on: [T002]
-    suggested_agent: security
+    suggested_agent: tester
+    objective: Write and run tests against the acceptance criteria of T002.
+    acceptance_criteria:
+      - Every acceptance criterion of T002 has a test, or a reason why not.
+      - The test run and a verdict are reported.
+
+  - id: T004
+    title: Review the change
+    status: planned
+    depends_on: [T003]
+    suggested_agent: reviewer
     # Tasks this review judges. The reviewer owns none of them.
-    reviews: [T001, T002]
+    reviews: [T002, T003]
+    objective: Judge the change and its tests against the acceptance criteria.
+    acceptance_criteria:
+      - Findings cite a file and a consequence.
+      - The verdict is pass.
+
+  # Only when the change touches security, secrets or approvals.
+  - id: T005
+    title: Review security and approvals
+    status: planned
+    depends_on: [T004]
+    suggested_agent: security
+    reviews: [T002, T003]
     objective: Check secrets, auth and consequential decisions.
     acceptance_criteria:
       - Findings are reported.

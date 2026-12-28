@@ -57,6 +57,8 @@ If you do not name an agent, Claude scores the open tasks against each agent's `
 - architecture and design → `architect`
 - implementation → `developer`
 - security, secrets, approvals → `security`
+- tests against the acceptance criteria → `tester`
+- independent review → `reviewer`
 - work that crosses those domains → `coordinator`
 
 Confirm the proposal, or name a different agent. Detection recommends. You confirm.
@@ -89,6 +91,8 @@ Work the open tasks in dependency order.
 2. Writes an inbox task
 3. The specialist activates, does the work, and writes an outbox result
 4. Coordinator collects the result and reports back
+
+Application code goes from `developer` to `tester` to `reviewer`. The tester may be skipped for a small change when the tasks file says why. A `changes-needed` verdict goes back to `developer` as a new task. The request is done when the last required verdict is `pass`.
 
 See `docs/examples/MAILBOX_WORKFLOW.md`.
 
@@ -142,6 +146,8 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 | Architect | `agents/architect/` | Architecture and design |
 | Developer | `agents/developer/` | Implementation |
 | Security | `agents/security/` | Security review and boundaries |
+| Tester | `agents/tester/` | Tests against the acceptance criteria |
+| Reviewer | `agents/reviewer/` | Independent, read-only review |
 
 ## Rules that always apply
 

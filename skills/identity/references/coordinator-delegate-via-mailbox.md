@@ -12,6 +12,32 @@ When delegating a task to a specialist agent:
    steps (repeat with the same or another agent, escalate, or deliver the answer to
    the human)
 
-For a review, pick a specialist that did none of the reviewed tasks and name those tasks in
-`reviews`. Always start a new subagent for it, so the reviewer does not share the author's
-context. If every specialist took part, ask the human to review.
+For a review, name the judged tasks in `reviews` and always start a new subagent, so the
+reviewer does not share the author's context. Reviews go to `reviewer`. A security review goes
+to `security` and an architecture review may go to `architect`, when that agent did none of the
+reviewed tasks. If nobody qualifies, ask the human to review.
+
+## Build, test, review
+
+Application work goes through `developer`, then `tester`, then `reviewer`, one task each.
+
+1. Give `tester` a task with kind `work`, the acceptance criteria and the developer's task id.
+   Skip it only for a small change, and note the reason in `source.notes` of the tasks file.
+2. Give `reviewer` a task with kind `review`. `reviews` names the developer's task, and the
+   tester's task when tests were written.
+3. Read the `verdict` of each result.
+   - `pass`: continue with the next step.
+   - `changes-needed`: give `developer` a new task that names the result file and the findings.
+     Then assign a new test task, a new review task, or both. A failed test needs a new test
+     run before the review.
+4. Every follow-up task gets a new task id that this request never used, also not for a task
+   that was already removed. Add it to the tasks file.
+   A planned test or review task that was never sent keeps its id. Update its `reviews`.
+5. A new review names every task whose work it judges, including the earlier ones.
+6. The request is done only when the last required verdict is `pass`. Until then, set finished
+   tasks to `done` and keep them in the tasks file, so ids and `reviews` stay readable. Remove
+   them together afterwards. After two rounds of `changes-needed` on the same finding, ask the
+   human.
+
+A result with status `blocked` has no verdict. Resolve the blocker, then assign the task again
+under a new id.

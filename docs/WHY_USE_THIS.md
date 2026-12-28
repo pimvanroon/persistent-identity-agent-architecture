@@ -99,6 +99,7 @@ The cost is that the trail is only as good as the files people actually write. G
 - **Reviewable work.** Tasks, mailbox files, logs and approvals can be read and diffed.
 - **Human control.** Intake, owner confirmation and consequential decisions wait for a person.
 - **Clear domains.** Specialists stay in their domain. Mixed work is coordinated.
+- **Independent checks.** Application code is tested and reviewed by agents that did not write it.
 - **Fits existing repositories.** The protocol can be added beside .NET, React, Angular or PHP application code.
 - **Honest governance.** Approval, isolation and audit are written down as procedure.
 
@@ -107,6 +108,7 @@ The cost is that the trail is only as good as the files people actually write. G
 - **Discipline is required.** If logs, memory or tasks files are not updated, continuity fails.
 - **Markdown does not enforce policy.** `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They are not security controls. A Claude Code hook and permission rules cover part of the protocol, not all of it.
 - **Human gates slow throughput.** Confirmation and approval are required on purpose.
+- **Handoffs cost time and tokens.** Implementation, testing and review are separate agents, and each round adds more.
 - **Delivery is at-least-once.** A mailbox task may be read more than once. Exactly-once processing is not claimed.
 - **Not a hosted platform.** Multi-tenant scale, automatic orchestration and central policy servers are out of scope.
 - **Git keeps history.** A secret or private note written into a tracked file can remain in history.

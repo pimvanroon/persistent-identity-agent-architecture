@@ -14,7 +14,7 @@ Consequential actions wait for the human. Agents cannot approve their own protec
 
 ## Coordinator duty
 
-Coordinator escalates these decisions to the human. A specialist recommendation is not a decision.
+Coordinator escalates these decisions to the human. A specialist recommendation is not a decision. Neither is a `pass` from `tester` or `reviewer`.
 
 ## Record
 

@@ -44,7 +44,7 @@ Follow `skills/identity/references/genesis.md`.
 
 ## 5. Execute the tasks
 
-Work open tasks in dependency order. If the work needs more than one specialist, Coordinator writes a specialist inbox file, the specialist writes an outbox result, and Coordinator reports back.
+Work open tasks in dependency order. If the work needs more than one specialist, Coordinator writes a specialist inbox file, the specialist writes an outbox result, and Coordinator reports back. Application code goes from `developer` to `tester` to `reviewer`, and back to `developer` when a verdict is `changes-needed`.
 
 See `docs/examples/MAILBOX_WORKFLOW.md`.
 

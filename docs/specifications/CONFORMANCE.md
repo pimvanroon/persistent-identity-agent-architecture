@@ -44,10 +44,15 @@ For each `agents/[name]/`:
 - [x] Repeated task ids were treated as the same work
 - [ ] Task ids are `<request id>-<task id>` and unique
 - [ ] Every review was done by an agent that did none of the reviewed tasks
+- [ ] `reviewer` only received tasks with kind `review`
+- [ ] Every completed test and review result has a verdict
+- [ ] Every `changes-needed` was followed by new tasks with new ids, and the last required verdict is `pass`
+- [ ] A skipped test task has a reason in the tasks file
 
 ## Governance
 
 - [ ] `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
+- [ ] The `reviewer` and `tester` subagents were denied a write outside their area
 - [x] `SOUL.md` was not treated as a security control
 - [x] Consequential actions have a pending or completed human approval record
 - [x] Agents did not approve their own protected identity or permission changes

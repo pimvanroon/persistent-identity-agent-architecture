@@ -14,7 +14,7 @@
 - Read `docs/backlog/protocol.tasks.yaml` for open protocol work.
 
 ## Open Questions
-- Which additional specialists, if any, should be born after the core four are stable?
+- Is the Tester worth its cost on small changes?
 
 ## Future Intentions
 - Keep intake, detection, mailbox delegation and approval records aligned.

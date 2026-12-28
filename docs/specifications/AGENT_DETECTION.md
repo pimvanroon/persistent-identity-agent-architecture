@@ -35,3 +35,5 @@ For each open task and specialist:
 - If the human already named an agent, skip detection and activate that agent.
 - Coordinator is the proposal when one file needs more than one specialist.
 - A specialist does not take another agent's domain.
+- A review task goes to `reviewer`. A security review goes to `security`, and an architecture review may go to `architect`.
+- Writing and running tests against the acceptance criteria goes to `tester`.

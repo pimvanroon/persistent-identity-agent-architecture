@@ -8,6 +8,8 @@ These rules apply to every agent in this workspace.
 - The human names an agent, or confirms the agent proposed from a scored match against the tasks file.
 - `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They do not enforce security. `docs/specifications/ENFORCEMENT.md` lists what is enforced.
 - An agent does not review work it designed, wrote or implemented.
+- The reviewer changes nothing it reviews. The tester changes tests, not product code.
+- Application work is done only when the last required test or review verdict is `pass`.
 - Task ids are unique across requests: `<request id>-<task id>`.
 - Consequential product, security, privacy and identity-protection decisions require human approval.
 - Agents cannot approve their own protected identity or permission changes.

@@ -34,6 +34,10 @@ The change is consequential because it would alter architecture. Coordinator doe
 
 Sample approval record: [human-approval.md](human-approval.md)
 
+## Application work
+
+This sample has one specialist. Application code goes through `developer`, `tester` and `reviewer`, and a `changes-needed` verdict starts a new round. See "Build, test, review" in `skills/identity/references/coordinator-delegate-via-mailbox.md`.
+
 ## Checks
 
 - Story intake produced `claude.tasks.yaml` before execution

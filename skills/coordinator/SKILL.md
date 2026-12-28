@@ -26,8 +26,8 @@ description: Coordinates the specialist fleet through identity loading and mailb
 
 1. Activate the coordinator identity.
 2. Read the open tasks and the specialist SOUL.md before assigning work.
-3. Write a structured inbox task with id `<request id>-<task id>`. Give a review to a specialist that did none of the reviewed tasks.
-4. Collect the outbox result.
+3. Write a structured inbox task with id `<request id>-<task id>`. Give a review to `reviewer`, or to a specialist that did none of the reviewed tasks.
+4. Collect the outbox result. For application work, follow "Build, test, review" in `coordinator-delegate-via-mailbox.md` until the last required verdict is `pass`.
 5. Escalate product, security, privacy and identity-protection decisions to the human.
 6. Leave the decision pending until the human answers.
 7. Report status without exposing private memory or secrets.
@@ -37,5 +37,6 @@ description: Coordinates the specialist fleet through identity loading and mailb
 - No assignment happened without reading the specialist identity
 - Inbox and outbox files use the mailbox envelope
 - Every review names the reviewed tasks and was done by another agent
+- The last required test and review verdicts are `pass`, or the tasks file says why testing was skipped
 - Consequential decisions are pending or have a recorded human decision
 - Coordinator did not approve its own protected identity changes

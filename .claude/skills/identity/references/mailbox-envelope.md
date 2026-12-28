@@ -39,6 +39,7 @@ Filename: `YYYY-MM-DD-<snake-case-topic>.md`
 - **from**: [agent name]
 - **to**: [requester]
 - **status**: completed | blocked | needs-approval
+- **verdict**: pass | changes-needed [only on a completed test or review]
 - **created**: YYYY-MM-DD
 
 ## Outcome
@@ -61,7 +62,16 @@ Filename: `YYYY-MM-DD-<snake-case-topic>.md`
 ## Independent review
 
 - `reviews` names every task whose work is judged, including the design or wording that another agent implemented.
+- When tests were written, `reviews` also names the tester's task.
 - The reviewer did none of those tasks. If every specialist took part, the human reviews.
+- `reviewer` only takes tasks with kind `review`. A test task for `tester` has kind `work`.
+
+## Verdict
+
+- A completed result from `tester` or `reviewer`, or for any task with kind `review`, carries `verdict`.
+- `changes-needed` leads to a new task with a new id. The old task is not reopened.
+- A `blocked` or `needs-approval` result has no verdict.
+- A `pass` does not replace human approval.
 
 ## Delivery notes
 

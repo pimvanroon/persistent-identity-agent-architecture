@@ -11,6 +11,7 @@ Load this when a task touches permissions, secrets, isolation, approvals or audi
 - Secrets never belong in identity, memory, logs, inbox, outbox, tasks or skill files.
 - Agents do not read another agent's private memory unless the human or coordinator explicitly permits a scoped share.
 - An agent does not review work it designed, wrote or implemented.
+- The reviewer changes nothing it reviews. The tester changes tests, not product code.
 - High-impact tool use requires approval recorded in `LOG/`.
 
 ## Approval record

@@ -60,6 +60,8 @@ Activate an existing agent identity:
 
 Reading SOUL.md, PRINCIPLES.md, RESPONSIBILITIES.md, BOUNDARIES.md and MEMORY.md is the minimum required. These files carry your continuity — they are not optional. Skills are in English; identity files may be in any language.
 
+Read these files with the Read tool, one by one. In a workspace with the protocol guard, a shell command that names them asks the human each time.
+
 Also check whether the environment defines an identity addendum skill. If one exists, load it alongside this skill.
 
 ---

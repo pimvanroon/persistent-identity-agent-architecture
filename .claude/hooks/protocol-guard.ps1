@@ -3,10 +3,12 @@
   PreToolUse guard for the identity protocol.
 
 .DESCRIPTION
-  Denies: secrets in protocol files, invalid mailbox files, and a specialist
-  subagent writing in another agent's folder.
+  Denies: secrets in protocol files, invalid mailbox files, a specialist
+  subagent writing in another agent's folder, the reviewer changing anything
+  outside its own folder, and the tester editing anything but tests.
   Asks the human: recording an approval, reading or changing another agent's
-  private memory, and shell commands that name protected files or private memory.
+  private memory, shell commands that name protected files or private memory,
+  and push, hard reset or clean in a form the permission rules do not match.
   See docs/specifications/ENFORCEMENT.md for what this does not cover.
 #>
 $ErrorActionPreference = 'Stop'
@@ -20,6 +22,19 @@ function Write-Decision([string]$Decision, [string]$Reason) {
   exit 0
 }
 
+# True for a test file inside a git repository. Protocol folders never hold tests.
+function Test-TesterPath([string]$Path, [string]$Root) {
+  $repo = [System.IO.Path]::GetDirectoryName($Path)
+  while ($repo -and -not (Test-Path -LiteralPath (Join-Path $repo '.git'))) {
+    $repo = [System.IO.Path]::GetDirectoryName($repo)
+  }
+  if (-not $repo) { return $false }
+  $repo = $repo.TrimEnd('\', '/')
+  $relative = $Path.Substring($repo.Length + 1) -replace '\\', '/'
+  if ($repo -eq $Root -and $relative -match '^(?:agents|skills|docs|policy|scripts|\.claude)/') { return $false }
+  return Test-TestPath $relative
+}
+
 try {
   $root = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '..\..')).FullName.TrimEnd('\', '/')
   . (Join-Path $root 'scripts/protocol-rules.ps1')
@@ -28,9 +43,21 @@ try {
   $call = $reader.ReadToEnd() | ConvertFrom-Json
   $tool = [string]$call.tool_name
   $toolInput = $call.tool_input
+  $agentType = [string]$call.agent_type
 
   if ($tool -eq 'Bash' -or $tool -eq 'PowerShell') {
+    if ($agentType -eq 'reviewer') {
+      $refusal = Test-ReviewerCommand ([string]$toolInput.command) $root
+      if ($refusal) { Write-Decision 'deny' "the reviewer is read-only: $refusal." }
+    }
+
     $command = ([string]$toolInput.command) -replace '\\', '/'
+    # settings.json covers "git push" itself, not "git -C folder push" or "git.exe push".
+    $value = '(?:"[^"]*"|''[^'']*''|[^\s"'']+)'
+    $option = "\s+(?:(?:-C|--git-dir|--work-tree|--namespace|--config-env|--attr-source)\s+$value|--?[\w-]+(?:=$value)?)"
+    if ($command -match "(?i)(?:\bgit(?:$option)+|\bgit\.exe[`"']?(?:$option)*)\s+(?:push\b|clean\b|reset\b[^;&|\r\n]*--hard\b)") {
+      Write-Decision 'ask' 'this command pushes, resets hard or cleans.'
+    }
     if ($command -match '(?i)agents/[^\s"'']*?/MEMORY(?:\.md|/)') {
       Write-Decision 'ask' 'this command names private agent memory.'
     }
@@ -46,13 +73,26 @@ try {
   if (-not $path) { exit 0 }
   if (-not [System.IO.Path]::IsPathRooted($path)) { $path = Join-Path ([string]$call.cwd) $path }
   $path = [System.IO.Path]::GetFullPath($path)
+  $writes = $tool -eq 'Write' -or $tool -eq 'Edit'
+
+  # This also holds outside the workspace, where the target repository may be.
+  if ($writes -and $agentType -match '^(reviewer|tester)$') {
+    $ownFolder = Join-Path $root "agents\$agentType\"
+    if (-not $path.StartsWith($ownFolder, [System.StringComparison]::OrdinalIgnoreCase)) {
+      if ($agentType -eq 'reviewer') {
+        Write-Decision 'deny' 'the reviewer writes only in agents/reviewer/. Report the finding instead of fixing it.'
+      }
+      if (-not (Test-TesterPath $path $root)) {
+        Write-Decision 'deny' 'the tester writes only tests and agents/tester/. Report the problem in your result instead of fixing it.'
+      }
+    }
+  }
+
   if (-not $path.StartsWith($root + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) { exit 0 }
   $relative = $path.Substring($root.Length + 1) -replace '\\', '/'
 
-  $writes = $tool -eq 'Write' -or $tool -eq 'Edit'
   $owner = ''
   if ($relative -match '^agents/([^/]+)/') { $owner = $Matches[1] }
-  $agentType = [string]$call.agent_type
   $isFleetSubagent = $agentType -and (Test-Path -LiteralPath (Join-Path $root "agents/$agentType/SOUL.md"))
 
   if ($writes) {
