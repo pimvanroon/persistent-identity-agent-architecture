@@ -27,4 +27,6 @@ If a secret appears in tool output, pictures or imported Markdown, do not copy i
 
 ## Review
 
+The guard denies a write to protocol files that looks like it contains a secret, and `scripts/check-conformance.ps1` scans the files on disk. Both only recognize common keys and formats.
+
 A reviewer can check any new identity, memory, log, mailbox or tasks file for credential-like strings and for copied private memory. See `docs/specifications/CONFORMANCE.md`.

@@ -15,6 +15,8 @@ Load this when creating, revising or reviewing an agent's portable identity.
 | `PULSE.md` | Pulse procedure | Human approval required |
 | `LOG/YYYY-MM-DD.md` | Append-only history | Agent appends only |
 
+A specialist also has a subagent file `.claude/agents/[name].md`. It tells Claude Code how to start the agent. It is not part of the portable identity, and a change needs human approval.
+
 ## Portability
 
 Identity is independent of model, provider, runtime and session. Any agent runtime that can read these files and follow `SKILL.md` can activate the identity.

@@ -65,7 +65,7 @@ Confirm the proposal, or name a different agent. Detection recommends. You confi
 
 See `docs/specifications/AGENT_DETECTION.md`.
 
-If the identity does not exist yet, ask for genesis. The agent proposes names, waits for your choice, then creates `agents/[name]/`.
+If the identity does not exist yet, ask for genesis. The agent proposes names, waits for your choice, then creates `agents/[name]/` and, for a specialist, `.claude/agents/[name].md`.
 
 ### 4. Activate
 
@@ -120,7 +120,7 @@ The active agent:
 1. Appends `LOG/YYYY-MM-DD.md`
 2. Updates `MEMORY.md` with anything that must survive the session
 3. Updates task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog
-4. Removes each completed task from the tasks file that owns the work
+4. Removes each completed task from the tasks file that owns the work. Implementation, test and review tasks stay until the last required verdict is `pass`
 
 ### 9. Run Pulse or Dream only when you grant it
 
@@ -158,7 +158,7 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Give a review to an agent that did none of the reviewed work.
 - Share another agent's private memory only through an explicit, scoped publication.
 - Coordinators delegate through inbox and outbox. Specialists stay in their own domain.
-- Remove a task from the tasks file once it is done.
+- Remove a task from the tasks file once it is done. Tasks that wait for a test or review verdict stay until the last `pass`.
 
 ## Protocol
 

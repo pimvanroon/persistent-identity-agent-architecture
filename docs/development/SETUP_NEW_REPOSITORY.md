@@ -9,6 +9,7 @@ The source of truth is this protocol workspace. Copy the protocol files. Do not 
 - Git
 - Claude Code, or another Claude runtime that can read `CLAUDE.md` and `.claude/skills/`
 - A copy of this protocol workspace
+- Windows PowerShell (`powershell.exe`) for the guard hook and the scripts. Without it the guard does not run
 
 ## 1. Create or open the target repository
 
@@ -55,7 +56,7 @@ cp "/path/to/Persistent Identity Agent Architecture/.gitattributes" .
 On Windows PowerShell:
 
 ```powershell
-$src = "C:\Users\pimva\Desktop\Persistent Identity Agent Architecture"
+$src = "C:\path\to\persistent-identity-agent-architecture"
 Copy-Item "$src\CLAUDE.md" .
 Copy-Item "$src\skills" . -Recurse
 Copy-Item "$src\.claude" . -Recurse
@@ -81,7 +82,7 @@ Do not copy:
 
 This workspace's agents, memory and logs belong to this protocol project. The new repository births its own fleet. After copying `docs/`, delete `docs/backlog/protocol.tasks.yaml` if it came from this workspace. The new repository does not need a protocol backlog, and the conformance check passes without one.
 
-Clear the checkboxes and the live run result in `docs/specifications/CONFORMANCE.md`. They describe this workspace, not the new repository.
+Clear the checkboxes and the live run results in `docs/specifications/CONFORMANCE.md`. They describe this workspace, not the new repository.
 
 ## 4. Add the protocol README section
 
@@ -160,7 +161,7 @@ Follow the usage order in `README.md`:
 2. Open the repository so `CLAUDE.md` loads the identity protocol
 3. Detect or name the agent, then confirm
 4. Activate the confirmed identity
-5. Execute the open tasks
+5. Execute the open tasks. Application code goes from `developer` to `tester` to `reviewer` until the last required verdict is `pass`
 6. Load development skills when the work is application code
 7. Wait for human approval when the decision is consequential
 8. Inscribe `LOG/` and `MEMORY.md`, then remove each completed task from the tasks file
@@ -178,6 +179,7 @@ Also check:
 - [ ] Protocol files are present at the repository root
 - [ ] This workspace's `agents/`, `claude.tasks.yaml` and `docs/backlog/protocol.tasks.yaml` were not copied
 - [ ] Coordinator and the needed specialists exist in the new repository
+- [ ] Every specialist has a subagent file, and `.claude/agents/` names no agent that was not born
 - [ ] `claude.tasks.yaml` describes this repository's work
 - [ ] No secrets are present in identity, memory, logs, mailbox, tasks or skills
 - [ ] Claude loads `CLAUDE.md` in the new repository

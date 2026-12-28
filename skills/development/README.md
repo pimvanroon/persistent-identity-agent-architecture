@@ -2,14 +2,14 @@
 
 Canonical development skills for application repositories. Claude loads the matching copies in `.claude/skills/`.
 
-This workspace stays a file-and-skill protocol. These skills apply when working on .NET, React, Angular or PHP repositories. Work stacks are .NET, React and PHP. This PC also uses Angular. Run `scripts/sync-stack-skills.ps1` to detect stacks and add missing skill files. Run `scripts/sync-claude-skills.ps1` after canonical skill changes so `.claude/skills/` matches `skills/`.
+This workspace stays a file-and-skill protocol. These skills apply when working on .NET, React, Angular or PHP repositories. Work stacks are .NET, React and PHP. This PC also uses Angular. Run `scripts/sync-stack-skills.ps1` to detect stacks, and add `-Apply` to add missing skill files. It scans common folders in the user profile. For another folder, pass `-ScanRoot`. Run `scripts/sync-claude-skills.ps1` after canonical skill changes so `.claude/skills/` matches `skills/`.
 
 ## How to use
 
 1. Confirm `claude.tasks.yaml`, or `docs/backlog/protocol.tasks.yaml` for protocol backlog work, and the active agent first.
 2. Load `stack-detect` and inspect the target repository.
 3. Follow the repository's existing conventions, SDK pins and test commands.
-4. Load only the skills the current change needs.
+4. Load only the skills the current change needs. `developer` implements, `tester` loads the matching test skill, and `reviewer` loads `code-review`.
 5. Keep secrets out of source, logs, tasks and skill files.
 
 ## Catalog

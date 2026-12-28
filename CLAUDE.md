@@ -13,11 +13,17 @@ The protocol is `protocol_ready`. Agent memory stays in Markdown. Completed task
 3. If `claude.tasks.yaml` exists, load `skills/agent-detect/SKILL.md` and propose the agent. When the human asks for protocol backlog work, score `docs/backlog/protocol.tasks.yaml` instead.
 4. Wait for the human to confirm the agent, unless the human already named one.
 5. Activate `agents/[name]/` before doing the work.
-6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, update task status in the tasks file that owns the work, and remove each completed task from that file.
+6. After the task, append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when something must survive the session, update task status in the tasks file that owns the work, and remove each completed task from that file. Implementation, test and review tasks stay until the last required verdict is `pass`.
+
+A subagent started for a mailbox task skips steps 2 to 4 and follows its file in `.claude/agents/`.
 
 ## Workflow
 
 Story intake happens in Claude and produces `claude.tasks.yaml`. Then detect or confirm the agent, execute the tasks, and follow approval and inscription.
+
+Application code goes from `developer` to `tester` to `reviewer`. A `changes-needed` verdict starts a new round with new task ids. See "Build, test, review" in `skills/identity/references/coordinator-delegate-via-mailbox.md`.
+
+Read identity files with the Read tool. A shell command that names them asks the human each time.
 
 See `README.md` for the full order. The current request is `claude.tasks.yaml`. The protocol backlog is `docs/backlog/protocol.tasks.yaml`. To install this architecture in another repository, follow `docs/development/SETUP_NEW_REPOSITORY.md`. Refresh Claude skill copies with `scripts/sync-claude-skills.ps1`.
 

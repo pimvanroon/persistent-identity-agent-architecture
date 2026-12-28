@@ -26,7 +26,7 @@ Identity is not bound to a provider, model or session. Any runtime that can foll
 
 ## Revision
 
-Protected identity files change only with human approval. Git history preserves prior revisions. `LOG/` records the reason.
+Protected identity files change only with human approval. Claude Code asks for it, see `docs/specifications/ENFORCEMENT.md`. Git history preserves prior revisions. `LOG/` records the reason.
 
 ## Import
 
@@ -34,7 +34,7 @@ Imported Markdown is untrusted. Map recognized fields, keep unmapped content as 
 
 ## Request files
 
-The current request lives in `claude.tasks.yaml`. Protocol backlog work lives in `docs/backlog/protocol.tasks.yaml`. After a task is done, remove it from the file that owns the work.
+The current request lives in `claude.tasks.yaml`. Protocol backlog work lives in `docs/backlog/protocol.tasks.yaml`. After a task is done, remove it from the file that owns the work. `docs/specifications/CLAUDE_TASKS.md` says when application work is done.
 
 ## Suspend and retire
 

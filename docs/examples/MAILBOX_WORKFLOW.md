@@ -36,7 +36,17 @@ Sample approval record: [human-approval.md](human-approval.md)
 
 ## Application work
 
-This sample has one specialist. Application code goes through `developer`, `tester` and `reviewer`, and a `changes-needed` verdict starts a new round. See "Build, test, review" in `skills/identity/references/coordinator-delegate-via-mailbox.md`.
+This sample has one specialist. Application code goes through `developer`, `tester` and `reviewer`, and a `changes-needed` verdict starts a new round. A request with one failed test looks like this:
+
+| Step | Agent | Task | Kind | Reviews | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `developer` | T001 implement | `work` | | |
+| 2 | `tester` | T002 test | `work` | | `changes-needed` |
+| 3 | `developer` | T004 fix | `work` | | |
+| 4 | `tester` | T005 test again | `work` | | `pass` |
+| 5 | `reviewer` | T003 review | `review` | T001, T002, T004, T005 | `pass` |
+
+The planned review T003 was not sent before step 5, so it keeps its id. In the mailbox every id is written in full, such as `2026-12-29-add-export-T004`. The tasks stay in `claude.tasks.yaml` until the last `pass`. See "Build, test, review" in `skills/identity/references/coordinator-delegate-via-mailbox.md`.
 
 ## Checks
 

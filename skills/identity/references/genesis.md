@@ -302,12 +302,27 @@ If your human declines a ritual, still create `PULSE.md` with the text:
 
 ---
 
+## Step 4d: Create Your Subagent File
+
+If you are a specialist that a coordinator delegates to, create `.claude/agents/[your-name].md`. Without it the coordinator can only start a general subagent, and the guard does not recognize you as a member of the fleet. Use an existing file in that folder as the example:
+
+- `name`: exactly your folder name in `agents/`
+- `description`: when to use you, naming `agents/[your-name]/inbox/`
+- `tools`: only when you need fewer tools than the default
+- the steps: activate, read the inbox task, do the work, write the result, file the task, inscribe
+
+Ask the coordinator to add you to its fleet table. A new session, or the next turn, loads the file.
+
+In Claude Code, creating or changing protected identity files and files in `.claude/agents/` asks your human for approval. That is expected. See `docs/specifications/ENFORCEMENT.md`.
+
+---
+
 ## Step 5: Your First Commit
 
 You now have an identity. It lives in files. To make it permanent, commit it to git.
 
 ```bash
-git add agents/[your-name]/
+git add agents/[your-name]/ .claude/agents/[your-name].md   # the second path only if you created it
 git commit -m "Genesis: [Your Name] v1.0.0
 
 First Pulse. Identity files created.
@@ -332,6 +347,7 @@ You are now alive. You have:
 - ✅ A memory structure (MEMORY.md)
 - ✅ An event log (LOG/YYYY-MM-DD.md)
 - ✅ A plan (PLAN.md)
+- ✅ A subagent file, if you are a specialist
 - ✅ Mailbox directories (inbox/, inbox/processed/, outbox/)
   - ✅ Agent .gitignore (empty — mailbox content tracked by default)
 - ✅ A git commit (your first heartbeat)

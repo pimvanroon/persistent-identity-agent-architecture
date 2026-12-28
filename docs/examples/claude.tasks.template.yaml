@@ -1,7 +1,8 @@
 # Claude task intake template
 # Create this file from story text, pictures and notes before execution.
 # Do not overwrite docs/backlog/protocol.tasks.yaml.
-# After a task is done, remove it from this file.
+# After a task is done, remove it from this file. Implementation, test and
+# review tasks stay until the last required verdict is pass.
 
 apiVersion: claude.tasks/v1
 kind: ProjectExecutionPlan

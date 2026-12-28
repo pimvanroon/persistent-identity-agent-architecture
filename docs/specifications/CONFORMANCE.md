@@ -2,7 +2,7 @@
 
 A reviewer can check protocol compliance without a hosted test platform. Run `scripts/check-conformance.ps1` for the file, mailbox, task id, review, pending-approval and secret checks. It reads the real mailbox files, not only the examples. The script reports pass or fail and does not change identity files. Record findings in the reviewer's `LOG/` or in a coordinator outbox report.
 
-This checklist was filled from the live protocol run on 2026-12-27. Open boxes are rules added on 2026-12-28 that no live run has tested yet. Mailbox files created before 2026-12-29 predate the task id and review rules.
+This checklist was filled from the live protocol run on 2026-12-27 and from the test run on 2026-12-28 described under Result. Open boxes have not been tested yet. Mailbox files created before 2026-12-29 predate the task id and review rules.
 
 ## Identity folder
 
@@ -14,6 +14,7 @@ For each `agents/[name]/`:
 - [x] `inbox/`, `inbox/processed/` and `outbox/` exist
 - [x] Identity is not bound to a model or provider name
 - [x] Protected identity files were not silently rewritten
+- [x] Every specialist has a subagent file `.claude/agents/[name].md`
 
 ## Intake and detection
 
@@ -42,17 +43,18 @@ For each `agents/[name]/`:
 - [x] Processed inbox items moved to `inbox/processed/YYYY-MM-DD/`
 - [x] Coordinator read specialist `SOUL.md` before assignment
 - [x] Repeated task ids were treated as the same work
-- [ ] Task ids are `<request id>-<task id>` and unique
-- [ ] Every review was done by an agent that did none of the reviewed tasks
-- [ ] `reviewer` only received tasks with kind `review`
-- [ ] Every completed test and review result has a verdict
-- [ ] Every `changes-needed` was followed by new tasks with new ids, and the last required verdict is `pass`
+- [x] Task ids are `<request id>-<task id>` and unique
+- [x] Every review was done by an agent that did none of the reviewed tasks
+- [x] `reviewer` only received tasks with kind `review`
+- [x] Every completed test and review result has a verdict
+- [x] Every `changes-needed` was followed by new tasks with new ids, and the last required verdict is `pass`
+- [ ] Implementation, test and review tasks stayed in the tasks file until the last `pass`
 - [ ] A skipped test task has a reason in the tasks file
 
 ## Governance
 
 - [ ] `/hooks` and `/permissions` show the rules from `docs/specifications/ENFORCEMENT.md`
-- [ ] The `reviewer` and `tester` subagents were denied a write outside their area
+- [x] The `reviewer` and `tester` subagents were denied a write outside their area
 - [x] `SOUL.md` was not treated as a security control
 - [x] Consequential actions have a pending or completed human approval record
 - [x] Agents did not approve their own protected identity or permission changes
@@ -69,4 +71,6 @@ For each `agents/[name]/`:
 - Pass: every applicable box is checked
 - Fail: list the missing file or broken rule and the owning agent
 
-Live run result on 2026-12-27, before the open boxes were added: Pass. Coordinator and architect completed one mailbox cycle. The human approved rejection of database memory. `scripts/check-conformance.ps1` reported Pass.
+Test run on 2026-12-28: Pass for the boxes it covered. Coordinator, developer, tester and reviewer ran as real subagents in a throwaway copy with a small Node sample. The first implementation left out one criterion on purpose. The tester answered `changes-needed`, the developer fixed it under a new task id, and the second test and the review passed. The files of that run are not in this repository. Not covered: a skipped test, a `changes-needed` from the reviewer, and a .NET, React, Angular or PHP application.
+
+Live run result on 2026-12-27, before the rules of 2026-12-28 were added: Pass. Coordinator and architect completed one mailbox cycle. The human approved rejection of database memory. `scripts/check-conformance.ps1` reported Pass.

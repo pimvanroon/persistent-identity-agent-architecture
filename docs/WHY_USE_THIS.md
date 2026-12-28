@@ -49,7 +49,8 @@ Daily work stays close to the repository.
 2. An owner is named or proposed, then confirmed.
 3. The active identity reads its files and does the open tasks.
 4. Application work still uses the repository's own build and tests.
-5. The session ends by writing the log, updating memory, and removing completed tasks.
+5. Another agent tests the change and a third reviews it. A `changes-needed` verdict starts a new round.
+6. The session ends by writing the log, updating memory, and removing completed tasks.
 
 Development skills cover .NET, React, Angular and PHP work in other repositories. This workspace itself stays file-and-skill. The protocol guides the work. It does not replace the application's own commands.
 
@@ -106,7 +107,7 @@ The cost is that the trail is only as good as the files people actually write. G
 ## Cons
 
 - **Discipline is required.** If logs, memory or tasks files are not updated, continuity fails.
-- **Markdown does not enforce policy.** `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They are not security controls. A Claude Code hook and permission rules cover part of the protocol, not all of it.
+- **Markdown does not enforce policy.** `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They are not security controls. A Claude Code hook and permission rules cover part of the protocol, not all of it. The hook needs Windows PowerShell.
 - **Human gates slow throughput.** Confirmation and approval are required on purpose.
 - **Handoffs cost time and tokens.** Implementation, testing and review are separate agents, and each round adds more.
 - **Delivery is at-least-once.** A mailbox task may be read more than once. Exactly-once processing is not claimed.
@@ -137,6 +138,7 @@ Choose this workspace when the team wants a local, reviewable, git-backed protoc
 | Risk | Handling |
 | --- | --- |
 | The model invents work or facts | Treat LLM output as untrusted. Confirm the tasks file and review the result. |
+| An agent approves its own work | Test and review with agents that did not write it. |
 | An agent acts outside its domain | Confirm the owner. Keep specialists in their domain. Coordinate mixed work through files. |
 | A consequential change slips through | Leave approval pending until a human decides. |
 | A secret lands in a tracked file | Forbid secrets in identity, memory, logs, mailbox, tasks and skills. Review before commit. |

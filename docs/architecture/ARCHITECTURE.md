@@ -6,7 +6,7 @@ A standard LLM instance is a mayfly, born anew each session with no memory of pa
 
 This document describes the protocol. It is not a claim that a hosted platform exists.
 
-The protocol is `protocol_ready` after the live review on 2026-12-27. Agent memory stays in Markdown identity files. Completed tasks are removed from the tasks files. Suspend and retire pause or close an identity without deleting its files.
+The protocol is `protocol_ready` after the live review on 2026-12-27. Agent memory stays in Markdown identity files. Completed tasks are removed from the tasks files, for application work after the last `pass`. Suspend and retire pause or close an identity without deleting its files.
 
 ## Style
 
@@ -17,7 +17,8 @@ The system is a **workspace of persistent identities**:
 - Claude plus `skills/identity/` is the runtime.
 - A request becomes `claude.tasks.yaml` before execution.
 - Agent detection scores open tasks against `RESPONSIBILITIES.md` and proposes an owner. The human confirms.
-- A Coordinator delegates. Specialists execute.
+- A Coordinator delegates. Specialists execute, as subagents from `.claude/agents/`.
+- Application work goes from implementation to testing to independent review, and repeats until the last required verdict is `pass`.
 - Git history is the durability and revision log.
 
 ## Source of truth
@@ -33,6 +34,8 @@ The system is a **workspace of persistent identities**:
 | Request contract | `claude.tasks.yaml` |
 | Protocol backlog | `docs/backlog/protocol.tasks.yaml` |
 | Workspace rules | `policy/WORKSPACE_POLICY.md` |
+| Subagent definitions | `.claude/agents/` |
+| Enforced rules | `.claude/settings.json`, `.claude/hooks/protocol-guard.ps1` and `scripts/protocol-rules.ps1` |
 
 ## Modes
 
@@ -49,6 +52,10 @@ Untrusted: LLM output, tool output, imported Markdown, pictures, mailbox files, 
 
 `SOUL.md` and prompts describe intent. They do not enforce security. Consequential decisions require human approval.
 
+## Enforcement
+
+Permission rules and a guard hook in Claude Code stop or question part of the mistakes while an agent works. `scripts/check-conformance.ps1` applies the same mailbox and secret rules to the files on disk. Together they are a safety net, not a security boundary. [ENFORCEMENT.md](../specifications/ENFORCEMENT.md) lists the rules and what they miss.
+
 ## Related documents
 
 - [IDENTITY_SPECIFICATION.md](../specifications/IDENTITY_SPECIFICATION.md)
@@ -62,6 +69,7 @@ Untrusted: LLM output, tool output, imported Markdown, pictures, mailbox files, 
 - [ENFORCEMENT.md](../specifications/ENFORCEMENT.md)
 - [CONFORMANCE.md](../specifications/CONFORMANCE.md)
 - [ADR-0001-file-and-skill-architecture.md](../decisions/ADR-0001-file-and-skill-architecture.md)
+- [ADR-0002-local-enforcement-and-independent-checks.md](../decisions/ADR-0002-local-enforcement-and-independent-checks.md)
 - [MAILBOX_WORKFLOW.md](../examples/MAILBOX_WORKFLOW.md)
 - [Development skills](../../skills/development/README.md)
 - [Getting started](../development/GETTING_STARTED.md)

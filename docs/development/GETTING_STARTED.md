@@ -32,6 +32,8 @@ Use your identity skill and become coordinator
 
 The agent reads `agents/coordinator/` identity files and continues as that identity.
 
+Agents read these files with the Read tool. A shell command that names them makes the guard ask you each time.
+
 A suspended identity waits for human restore. A retired identity is not activated. See `skills/identity/references/identity-lifecycle.md`.
 
 ## 4. Create a new agent when needed
@@ -40,7 +42,7 @@ A suspended identity waits for human restore. A retired identity is not activate
 Create a new agent using your identity skill. You are responsible for [domain].
 ```
 
-Follow `skills/identity/references/genesis.md`.
+Follow `skills/identity/references/genesis.md`. A specialist also gets a subagent file `.claude/agents/[name].md`.
 
 ## 5. Execute the tasks
 
@@ -56,7 +58,9 @@ These skills guide work in other repositories. This workspace stays file-and-ski
 
 ## 7. Wait for approval, then inscribe
 
-Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog, and remove each completed task from that file.
+Consequential decisions stay pending until the human answers. Then append `LOG/YYYY-MM-DD.md`, update `MEMORY.md` when needed, update task status in `claude.tasks.yaml`, or in `docs/backlog/protocol.tasks.yaml` when the work is protocol backlog, and remove each completed task from that file. Implementation, test and review tasks stay until the last required verdict is `pass`.
+
+Claude Code also asks you before protected files change and before a push. Read the whole command first: one approval covers everything it does. See `docs/specifications/ENFORCEMENT.md`.
 
 ## 8. Run a Pulse or Dream only when granted
 
@@ -78,4 +82,5 @@ Run `scripts/check-conformance.ps1`, then use `docs/specifications/CONFORMANCE.m
 - Do not treat SOUL.md as a security control.
 - Ask the human before consequential decisions.
 - Share memory only through an explicit mailbox publication.
-- Remove a task from the tasks file once it is done.
+- Remove a task from the tasks file once it is done, and for application work after the last `pass`.
+- Do not let an agent review its own work.

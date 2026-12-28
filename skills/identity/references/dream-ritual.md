@@ -87,7 +87,7 @@ Full narratives (root causes, evidence, dead ends) sometimes end up in memory an
 
 Also check `MEMORY.md` (and `MEMORY/` topic files) against every loaded skill for skill-related issues:
 
-1. **Duplicate coverage**: Does memory contain knowledge that is already fully covered by an existing skill? If so, **remove it and replace it with a pointer** to that skill — don't just flag it, actually prune it during the Dream. The skill is the source of truth; memory only needs to keep something if it is *agent-specific* (local paths, credentials, exceptions, additions the skill doesn't have). If memory and a skill contradict each other and it isn't clear which one is right, don't silently pick one — report the contradiction to your human.
+1. **Duplicate coverage**: Does memory contain knowledge that is already fully covered by an existing skill? If so, **remove it and replace it with a pointer** to that skill — don't just flag it, actually prune it during the Dream. The skill is the source of truth; memory only needs to keep something if it is *agent-specific* (local paths, exceptions, additions the skill doesn't have; never credentials). If memory and a skill contradict each other and it isn't clear which one is right, don't silently pick one — report the contradiction to your human.
 
 2. **Skill candidates**: Does memory contain knowledge that could be promoted into a skill? Only propose promotion when it passes **all three** of these criteria:
    - **Hard-won**: it was a real incident, bug, or non-obvious discovery — not something the model already knows or could reason out from documentation.

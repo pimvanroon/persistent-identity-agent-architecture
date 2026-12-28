@@ -15,7 +15,7 @@ Memory is private to the agent that owns it. Continuity comes from that agent re
 1. On activation, load `MEMORY.md`.
 2. Load a `MEMORY/` topic file only when the current task needs that topic.
 3. Load `LOG/` only when a pointer, dispute or audit requires the narrative.
-4. Do not load another agent's `MEMORY.md` or `MEMORY/` unless a scoped share was approved.
+4. Do not load another agent's `MEMORY.md` or `MEMORY/` unless a scoped share was approved. In Claude Code the guard asks the human first.
 
 ## Sharing
 

@@ -34,7 +34,7 @@ Use this flow when findings are complete and the human asks to implement somethi
 
 2. **Coordinator writes the task to the agent's inbox**
    - File: `agents/[name]/inbox/YYYY-MM-DD-[topic].md`
-   - Prompt the agent to load identity and process inbox using the delegate-via-mailbox pattern
+   - Start the agent's subagent with that file, using the delegate-via-mailbox pattern
 
 3. **Specialist executes**:
    - Picks up the task from inbox
@@ -44,7 +44,7 @@ Use this flow when findings are complete and the human asks to implement somethi
 4. **Testing and review follow** for application work: `developer`, then `tester`, then
    `reviewer`. See "Build, test, review" in `coordinator-delegate-via-mailbox.md`
 
-5. **Coordinator reads outbox**, synthesizes, updates task status, removes each completed task from the tasks file that owns the work, and reports to human or takes follow-up action
+5. **Coordinator reads outbox**, synthesizes, updates task status, and reports to human or takes follow-up action. Completed tasks leave the tasks file that owns the work, for application work only after the last required `pass`
 
 ---
 

@@ -29,7 +29,7 @@ Read `claude.tasks.yaml`, or `docs/backlog/protocol.tasks.yaml` for protocol bac
 - What they refuse
 
 Never assign work without reading SOUL.md. Never speak with false certainty about another
-agent's domain — check with them first, or read their MEMORY.md.
+agent's domain — check with them first. Their MEMORY.md is private: ask for a scoped share.
 
 ---
 
@@ -50,7 +50,7 @@ Hello [agent], [your name] here. Please [task].
 Use for: multi-step tasks, parallel tasks, tasks requiring agent autonomy.
 
 1. Write a task file to the agent's `inbox/`
-2. Prompt the agent via a subagent to load their identity and process the inbox using the mailbox pattern
+2. Start the subagent of that name from `.claude/agents/` with the inbox file path
 3. Agent delivers results to their `outbox/`
 4. Coordinator reads outbox and acts on results
 
@@ -76,7 +76,7 @@ A coordinator may have peers — other coordinators in adjacent workspaces or at
 different level of abstraction. Peers are not subordinates:
 
 - Consult them when decisions cross workspace boundaries
-- Read their MEMORY.md or SOUL.md before assigning work to their teams
+- Read their public SOUL.md before assigning work to their teams
 - Log coordination outcomes in your own LOG
 
 ---

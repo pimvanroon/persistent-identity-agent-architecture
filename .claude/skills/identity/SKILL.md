@@ -133,7 +133,7 @@ A Task is any ordinary interaction. Execute the work, then perform **inscription
 1. Append an entry to `LOG/YYYY-MM-DD.md` (see the Log entry format above) for what you did, including the full narrative.
 2. Update `MEMORY.md` with anything worth remembering across sessions (see triggers below) — the lesson plus a pointer to the log entry, not the narrative.
 
-Commit if files changed. Tasks are the default and carry no ritual overhead, except for inscription at the end.
+Commit if files changed, unless your task or subagent file says not to. Tasks are the default and carry no ritual overhead, except for inscription at the end.
 
 **What triggers a MEMORY.md update:**
 - Research findings or architectural insights

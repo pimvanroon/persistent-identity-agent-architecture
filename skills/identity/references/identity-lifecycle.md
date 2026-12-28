@@ -23,6 +23,7 @@ Use suspend when the human wants the agent paused.
 3. Set State of Being to `suspended`.
 4. Leave SOUL, PRINCIPLES, RESPONSIBILITIES, BOUNDARIES, MEMORY, PLAN, PULSE, LOG and mailbox files in place.
 5. Refuse activation until the human restores the identity.
+6. Move the subagent file out of `.claude/agents/`, so the agent cannot be started. Put it back on restore.
 
 ## Retire
 
@@ -33,7 +34,8 @@ Use retire when the human wants the agent closed.
 3. Append `LOG/YYYY-MM-DD.md` with the reason.
 4. Set State of Being to `retired`.
 5. Keep the folder for audit. Do not delete LOG or MEMORY.
-6. Coordinator removes the agent from the active fleet table and records the retirement.
+6. Delete the subagent file `.claude/agents/[name].md`. Git keeps its history.
+7. Coordinator removes the agent from the active fleet table and records the retirement.
 
 ## Restore
 

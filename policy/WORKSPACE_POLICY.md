@@ -4,7 +4,7 @@ These rules apply to every agent in this workspace.
 
 - Git-tracked Markdown is the source of truth for identity, memory, mailbox work, `claude.tasks.yaml` and `docs/backlog/protocol.tasks.yaml`.
 - Story intake writes `claude.tasks.yaml` before execution and leaves the protocol backlog unchanged.
-- After a task is done, remove it from the tasks file that owns the work.
+- After a task is done, remove it from the tasks file that owns the work. Implementation, test and review tasks stay until the last required verdict is `pass`.
 - The human names an agent, or confirms the agent proposed from a scored match against the tasks file.
 - `SOUL.md`, `BOUNDARIES.md` and prompts describe intent. They do not enforce security. `docs/specifications/ENFORCEMENT.md` lists what is enforced.
 - An agent does not review work it designed, wrote or implemented.

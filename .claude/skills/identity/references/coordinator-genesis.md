@@ -61,7 +61,7 @@ include them only if the resource actually exists in the workspace:
 
 - **Agent outboxes** — check for deliverables pending review
 - **Agent PLANs** — check each agent's PLAN.md for blockers or escalations
-- **Peer memory** — review external peer memory for new strategic context
+- **Peer memory** — review what external peers published for new strategic context
 - **Fleet scan** — scan the workspace root for new or updated agent files and
   flag newly found unknown agents
 - **Cross-agent analysis** — identify dependencies, domain interactions and
@@ -102,6 +102,8 @@ Add a fleet overview section:
 ```
 
 Also document any external peer agents in a separate section.
+
+Check that every specialist has a subagent file `.claude/agents/[name].md`. See Step 4d in `genesis.md`.
 
 ---
 

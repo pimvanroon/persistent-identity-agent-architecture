@@ -8,6 +8,8 @@ Load this when retrieving memory, publishing knowledge, or deciding whether anot
 - Load your own `MEMORY/[topic].md` only when the current task needs that topic.
 - Load `LOG/` only when a pointer or audit needs the narrative.
 
+In Claude Code the guard asks the human before you open another agent's memory. A shell command that names your own memory asks too, so use the Read tool.
+
 ## Publication
 
 Share knowledge only through an explicit mailbox publication:
